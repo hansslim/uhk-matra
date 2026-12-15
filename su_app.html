@@ -1,0 +1,1690 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Strojové učení – Zkouškové otázky</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #0E1218;
+  --surface: #171C26;
+  --fg: #CDD4E0;
+  --strong: #F4F6FA;
+  --muted: #8F9BB0;
+  --line: #283041;
+  --accent: #8FB0FF;
+  --accent-soft: #1E2942;
+  --font-text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+:root.svetly {
+  --bg: #F2F4F8;
+  --surface: #FFFFFF;
+  --fg: #26314A;
+  --strong: #0D1526;
+  --muted: #596579;
+  --line: #D9DFE9;
+  --accent: #2B55C9;
+  --accent-soft: #E3EAFA;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-text); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 56px;
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg);
+}
+.wrap { max-width: 680px; margin-inline: auto; display: flex; flex-direction: column; gap: 14px; }
+
+header.top { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font-family: var(--font-data); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1 { font-size: 28px; line-height: 1.18; font-weight: 600; letter-spacing: -.01em; margin: 0; text-wrap: balance; color: var(--strong); }
+.hrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ghost {
+  font: inherit; font-size: 14px; font-weight: 500; color: var(--fg); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: 0 14px; min-height: 38px; cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.ghost:hover { background: var(--surface); border-color: var(--accent); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font-size: 14px; font-weight: 500; text-decoration: none; color: var(--accent);
+  background: var(--accent-soft); padding: 7px 12px; border-radius: 999px; line-height: 1.2;
+  transition: opacity .15s ease;
+}
+.chip:hover { opacity: .85; }
+
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); padding-block: 8px; border-bottom: 1px solid var(--line);
+  display: flex; gap: 8px; align-items: stretch;
+}
+.bar input {
+  flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 12px;
+  font: inherit; font-size: 16px; color: var(--fg);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+}
+.bar input::placeholder { color: var(--muted); }
+.bar button {
+  flex: 0 0 auto; height: 44px; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 500;
+  color: var(--surface); background: var(--accent); border: 0; border-radius: 10px; cursor: pointer;
+  transition: opacity .15s ease;
+}
+.bar button:hover { opacity: .9; }
+.status { font-size: 14px; color: var(--muted); margin: 0; }
+
+.sec { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 70px); }
+.sec h2 {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  font-size: 13px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+  margin: 14px 0 0;
+}
+.sec h2 .rng { font-family: var(--font-data); font-weight: 400; letter-spacing: 0; }
+
+.q { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 0 14px; }
+.q summary {
+  display: grid; grid-template-columns: 32px minmax(0, 1fr) 18px; gap: 8px; align-items: start;
+  padding: 14px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
+}
+.q summary::-webkit-details-marker { display: none; }
+.q .n { font-family: var(--font-data); font-size: 14px; font-weight: 500; color: var(--accent); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.q .qt { font-weight: 600; font-size: 17px; line-height: 1.35; color: var(--strong); }
+.q .chev { width: 16px; height: 16px; margin-top: 4px; color: var(--muted); transition: transform .15s ease; }
+.q[open] .chev { transform: rotate(180deg); }
+
+.q .a { padding: 0 0 16px 40px; display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
+.q .a p { margin: 0; }
+.q .a b { font-weight: 600; color: var(--strong); }
+.q .a .lead { color: var(--fg); font-size: 16.5px; line-height: 1.55; }
+
+.pts, .pts ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pts { gap: 10px; }
+.pts > li { position: relative; font-size: 16px; line-height: 1.45; }
+.pts > li::before {
+  content: ""; position: absolute; left: -18px; top: .6em; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--accent);
+}
+.pts ul { gap: 6px; margin-top: 7px; padding-left: 15px; }
+.pts ul li { font-size: 15px; line-height: 1.4; position: relative; }
+.pts ul li::before {
+  content: ""; position: absolute; left: -15px; top: .68em; width: 7px; height: 1.5px; background: var(--muted);
+}
+code {
+  font-family: var(--font-data); font-size: .9em; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 1px 6px; white-space: nowrap; color: var(--fg);
+}
+
+.formula {
+  font-family: var(--font-data); font-size: 14px; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; align-self: flex-start;
+  max-width: 100%; overflow-x: auto; white-space: pre-wrap; line-height: 1.45; color: var(--accent);
+}
+.fig { margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; max-width: 440px; }
+.fig svg { display: block; width: 100%; height: auto; }
+.fig figcaption { font-size: 13px; line-height: 1.35; color: var(--muted); padding-top: 8px; }
+.g-line { stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.g-area { fill: var(--accent-soft); }
+.g-axis, .g-div { stroke: var(--muted); stroke-width: 1; }
+.g-div { stroke-dasharray: 3 3; }
+.g-txt { fill: var(--muted); font-family: var(--font-data); font-size: 11px; }
+
+.tbl { overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; max-width: 520px; font-size: 14px; line-height: 1.35; background: var(--bg); border-radius: 8px; }
+.tbl th, .tbl td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: middle; }
+.tbl th { font-weight: 600; color: var(--strong); background: var(--surface); }
+.tbl th span { font-weight: 400; color: var(--muted); }
+
+.more { margin-top: 2px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.more > summary {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; margin-left: -10px;
+  font-size: 14px; font-weight: 500; color: var(--accent); cursor: pointer; list-style: none;
+  border-radius: 8px; transition: background .15s ease;
+}
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary:hover { background: var(--accent-soft); }
+.more > summary .mchev { width: 14px; height: 14px; transition: transform .15s ease; }
+.more[open] > summary .mchev { transform: rotate(180deg); }
+.more-body {
+  margin-top: 10px; padding-left: 16px; border-left: 2px solid var(--line);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.more-body .pts { padding-left: 18px; }
+.more-body .lead { font-size: 15.5px; color: var(--fg); }
+.more-body .pts > li { font-size: 15px; }
+
+.empty { color: var(--muted); padding: 24px 0; margin: 0; }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 10px; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px;
+}
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .q .chev { transition: none; } }
+@media (min-width: 600px) { h1 { font-size: 32px; } }
+</style>
+<script>
+try { if (localStorage.getItem('su-rezim') === 'svetly') document.documentElement.classList.add('svetly'); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">SU · 100 otázek</p>
+    <div class="hrow">
+      <h1>Strojové učení – zkouškové otázky</h1>
+      <button id="rezim" type="button" class="ghost">Světlý režim</button>
+    </div>
+  </header>
+
+  <nav class="chips" aria-label="Témata">
+    <a class="chip" href="#uvod">Úvod do strojového učení</a>
+    <a class="chip" href="#regrese">Lineární regrese</a>
+    <a class="chip" href="#klasifikace">Klasifikace a rozhodovací stromy</a>
+    <a class="chip" href="#shlukovani">Shluková analýza</a>
+    <a class="chip" href="#anomalie">Detekce anomálií</a>
+    <a class="chip" href="#pca">Redukce dimenzionality a PCA</a>
+    <a class="chip" href="#svm">Metoda podpůrných vektorů (SVM)</a>
+    <a class="chip" href="#casove-rady">Předpovědní modely a časové řady</a>
+    <a class="chip" href="#xai">Vysvětlitelnost (XAI)</a>
+    <a class="chip" href="#neuronove-site">Neuronové sítě</a>
+    <a class="chip" href="#doporucovani">Doporučující systémy</a>
+    <a class="chip" href="#odnaucovani">Strojové odnaučování a výběr příznaků</a>
+    <a class="chip" href="#nlp">Zpracování přirozeného jazyka a sentiment</a>
+    <a class="chip" href="#synteticka-data">Syntetická data</a>
+    <a class="chip" href="#zolik">Žolík</a>
+  </nav>
+
+  <div class="bar">
+    <input id="hledat" type="search" placeholder="Hledat v otázkách a odpovědích" aria-label="Hledat v otázkách a odpovědích" autocomplete="off">
+    <button id="prepnout" type="button" aria-pressed="false">Skrýt odpovědi</button>
+  </div>
+  <p class="status" id="stav" hidden></p>
+
+  <main id="otazky">
+  <section class="sec" id="uvod">
+    <h2><span>Úvod do strojového učení</span><span class="rng">1–7</span></h2>
+    <details class="q" open id="q1">
+      <summary>
+        <span class="n">1</span>
+        <span class="qt">Definujte pojmy učení a strojové učení.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Učení</b> je podle Simona (1983) adaptivní změna v systému, která mu umožní provést tentýž úkol příště efektivněji a účinněji. <b>Strojové učení</b> je podle Samuela (1959) podoblast počítačové vědy, která dává počítačům schopnost učit se z dat a zkušenosti, aniž by musely být explicitně programovány. Formálně podle Mitchella (1997) se program učí ze zkušenosti <i>E</i> pro třídu úloh <i>T</i> a měřítko výkonu <i>P</i>, pokud se jeho výkon v <i>T</i> měřený pomocí <i>P</i> se zkušeností <i>E</i> zlepšuje.</p>
+      </div>
+    </details>
+    <details class="q" open id="q2">
+      <summary>
+        <span class="n">2</span>
+        <span class="qt">Vysvětlete rozdíl mezi klasickým programováním a strojovým učením.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">V <b>klasickém programování</b> člověk ručně napíše přesná pravidla a počítač podle nich ze vstupních dat spočítá odpovědi (<i>Data + Pravidla → Odpovědi</i>). Ve <b>strojovém učení</b> naopak počítači dáme data spolu s požadovanými odpověďmi a algoritmus si z nich sám odvodí vnitřní pravidla – <b>model</b> (<i>Data + Odpovědi → Model</i>), který pak dokáže generalizovat na nová, neviděná data.</p>
+      </div>
+    </details>
+    <details class="q" open id="q3">
+      <summary>
+        <span class="n">3</span>
+        <span class="qt">Co je cílem výzkumu strojového učení?</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Cílem <b>výzkumu strojového učení</b> je navrhovat a analyzovat algoritmy, které dokážou samostatně extrahovat znalosti a vzorce z dat bez nutnosti ručního programování pravidel. Klíčová je přitom schopnost <b>generalizace</b> – tedy aby naučený model fungoval spolehlivě i na nových, dosud neviděných datech a dokázal se adaptovat na měnící se prostředí.</p>
+      </div>
+    </details>
+    <details class="q" open id="q4">
+      <summary>
+        <span class="n">4</span>
+        <span class="qt">Jmenujte tři hlavní kategorie strojového učení.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Podle dostupnosti cílových návěští a způsobu zpětné vazby rozlišujeme tři hlavní kategorie:</p>
+        <ul class="pts">
+          <li><b>Učení s učitelem (Supervised learning):</b> trénování na datech se známými výstupy (regrese, klasifikace).</li>
+          <li><b>Učení bez učitele (Unsupervised learning):</b> hledání skrytých struktur v neoznačených datech (shlukování, redukce dimenzionality).</li>
+          <li><b>Učení posilováním / zpětnovazební (Reinforcement learning):</b> agent se učí optimální strategii interakcí s prostředím na základě odměn a penalizací.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q5">
+      <summary>
+        <span class="n">5</span>
+        <span class="qt">Vysvětlete rozdíl mezi učením s učitelem, učení bez učitele a učením posilováním.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Hlavní rozdíl je v tom, zda máme k trénovacím datům známé správné odpovědi a jak model získává zpětnou vazbu. Při <b>učení s učitelem</b> známe ke každému vstupu cílovou hodnotu (návěští) a učíme se mapování pro regresi či klasifikaci. Při <b>učení bez učitele</b> žádná návěští nemáme, takže algoritmus hledá skrytou strukturu sám (např. shluky nebo hlavní komponenty). Při <b>učení posilováním</b> nemá agent pevný dataset správných odpovědí, ale provádí akce v dynamickém prostředí a zlepšuje svou strategii podle zpožděných odměn a trestů.</p>
+      </div>
+    </details>
+    <details class="q" open id="q6">
+      <summary>
+        <span class="n">6</span>
+        <span class="qt">Kategorizujte aplikační oblasti strojového učení.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Strojové učení se uplatňuje v řadě klíčových domén:</p>
+        <ul class="pts">
+          <li><b>Počítačové vidění:</b> rozpoznávání obličejů, detekce objektů, autonomní řízení, medicínské snímky (RTG, MRI).</li>
+          <li><b>Zpracování přirozeného jazyka (NLP):</b> strojový překlad, sumarizace, analýza sentimentu, jazykové modely (LLM).</li>
+          <li><b>Prediktivní analytika a finance:</b> úvěrový scoring, detekce platebních podvodů, algoritmické obchodování.</li>
+          <li><b>Doporučovací systémy:</b> personalizovaný výběr filmů, hudby a zboží (Netflix, Spotify, Amazon).</li>
+          <li><b>Zdravotnictví, bioinformatika a robotika:</b> vývoj léčiv, predikce struktury proteinů (AlphaFold), prediktivní údržba a autonomní logistika.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q7">
+      <summary>
+        <span class="n">7</span>
+        <span class="qt">Popište alespoň tři důležité trendy ve vývoji strojového učení v roce 2026.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Vývoj strojového učení v roce 2026 určují především tyto směry:</p>
+        <ul class="pts">
+          <li><b>Multimodální modely a VLA:</b> sjednocení textu, obrazu, audia i senzorických dat a posun k modelům <i>Vision-Language-Action</i> generujícím akce ve fyzickém světě.</li>
+          <li><b>Efektivní Edge AI a malé modely (SLM):</b> provoz modelů přímo na koncových zařízeních díky kvantizaci a destilaci s důrazem na nižší energetickou spotřebu (Green AI).</li>
+          <li><b>Důvěryhodná a vysvětlitelná AI (XAI):</b> důraz na vysvětlitelnost rozhodnutí (SHAP, LIME), ochranu soukromí (Federated Learning) a soulad s legislativou (AI Act).</li>
+          <li><b>Autonomní agentní systémy:</b> modely schopné vícekrokového plánování, volání externích nástrojů a vzájemné spolupráce.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="sec" id="regrese">
+    <h2><span>Lineární regrese</span><span class="rng">8–14</span></h2>
+    <details class="q" open id="q8">
+      <summary>
+        <span class="n">8</span>
+        <span class="qt">Vysvětlete, co je cílem lineární regrese, formálně ji definujte.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Cílem <b>lineární regrese</b> je nalézt lineární vztah (přímku) mezi vstupním příznakem <code>x</code> a spojitou cílovou veličinou <code>y</code>, aby bylo možné předpovídat hodnoty pro nové vstupy. Teoretický model předpokládá <code>y = β₀ + β₁x + ε</code> (posun, směrnice a náhodný šum), predikční model počítá odhad <code>ŷ = w₀ + w₁x</code> a optimální váhy <code>w₀, w₁</code> se hledají minimalizací střední čtvercové chyby (MSE).</p>
+        <div class="formula">ŷ = w₀ + w₁x,   J(w₀, w₁) = 1/(2m) ∑ᵢ₌₁ᵐ (ŷ⁽ⁱ⁾ − y⁽ⁱ⁾)² ⟶ min</div>
+      </div>
+    </details>
+    <details class="q" open id="q9">
+      <summary>
+        <span class="n">9</span>
+        <span class="qt">V jakém případě by chybová funkce lineárního regresního modelu nabývala hodnoty 0?</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Chybová funkce MSE je průměrem nezáporných druhých mocnin odchylek, takže je rovna nule právě tehdy, když se predikce <b>dokonale shoduje se skutečností u každého trénovacího bodu</b> (<code>ŷ⁽ⁱ⁾ = y⁽ⁱ⁾</code>). Geometricky to znamená, že všechny body leží přesně na jedné přímce bez jakéhokoliv rozptylu či šumu, což u reálných dat prakticky nenastává.</p>
+      </div>
+    </details>
+    <details class="q" open id="q10">
+      <summary>
+        <span class="n">10</span>
+        <span class="qt">Uveďte alespoň dva problémy (úlohy) z reálného světa, řešitelné pomocí lineární regrese.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Lineární regrese se hodí všude, kde predikujeme spojitou číselnou veličinu:</p>
+        <ul class="pts">
+          <li><b>Odhad ceny nemovitosti</b> podle její podlahové plochy v m².</li>
+          <li><b>Predikce spotřeby paliva automobilu</b> (l/100 km) podle hmotnosti vozu nebo objemu motoru.</li>
+          <li><b>Odhad tržeb firmy</b> v závislosti na výši investic do reklamní kampaně.</li>
+          <li><b>Předpověď teploty</b> nebo hodnot finančních ukazatelů.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q11">
+      <summary>
+        <span class="n">11</span>
+        <span class="qt">Vysvětlete pojem gradient descent.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Gradient descent (gradientní sestup)</b> je iterační optimalizační algoritmus, který hledá minimum chybové funkce postupným posouváním parametrů modelu v opačném směru gradientu (tedy ve směru nejstrmějšího klesání chyby). Délku kroku řídí <b>rychlost učení (learning rate α)</b> – příliš malé α vede k pomalé konvergenci, příliš velké může minimum přestřelit a divergovat. U konvexních funkcí (jako MSE u lineární regrese) zaručeně najde globální minimum.</p>
+        <div class="formula">wⱼ := wⱼ − α · (∂J / ∂wⱼ)</div>
+      </div>
+    </details>
+    <details class="q" open id="q12">
+      <summary>
+        <span class="n">12</span>
+        <span class="qt">Jmenujte alespoň pět knihoven Pythonu, využitelných při implementaci modelů strojového učení.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">V Pythonu se při tvorbě ML modelů nejčastěji používají tyto knihovny:</p>
+        <ul class="pts">
+          <li><b>scikit-learn:</b> klasické algoritmy strojového učení (regrese, klasifikace, shlukování), předzpracování a evaluace.</li>
+          <li><b>NumPy:</b> rychlé vektorové a maticové výpočty a práce s vícerozměrnými poli.</li>
+          <li><b>pandas:</b> načítání, čištění a transformace tabulkových dat (<i>DataFrame</i>).</li>
+          <li><b>PyTorch:</b> moderní framework pro hluboké neuronové sítě s GPU akcelerací.</li>
+          <li><b>TensorFlow / Keras:</b> platforma pro návrh, trénování a produkční nasazení hlubokých neuronových sítí.</li>
+          <li><b>Další podpůrné knihovny:</b> <b>Matplotlib / Seaborn</b> (vizualizace dat), <b>SciPy</b> (vědecké výpočty) a <b>statsmodels</b> (statistické modelování).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q13">
+      <summary>
+        <span class="n">13</span>
+        <span class="qt">Vysvětlete princip vícerozměrné lineární regresí.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Vícerozměrná lineární regrese</b> je rozšířením jednoduché lineární regrese na situaci s více vstupními příznaky – cílovou hodnotu odhaduje jako jejich lineární kombinaci s absolutním členem (<code>x₀ = 1</code>). Optimální váhy lze spočítat buď analyticky pomocí <b>normální rovnice</b> (pokud jsou příznaky lineárně nezávislé), nebo iteračně <b>gradientním sestupem</b>, který je nutný při velkém počtu příznaků (řádově nad 10⁴), kde je inverze matice příliš pomalá.</p>
+        <div class="formula">ŷ = w₀ + w₁x₁ + … + wₙxₙ = wᵀx,   w = (XᵀX)⁻¹Xᵀy</div>
+      </div>
+    </details>
+    <details class="q" open id="q14">
+      <summary>
+        <span class="n">14</span>
+        <span class="qt">Jaké metriky se používají k vyhodnocení regresních modelů?</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Kvalita regresních modelů se měří velikostí chyb predikce a podílem vysvětlené variability:</p>
+        <ul class="pts">
+          <li><b>MAE (střední absolutní chyba):</b> průměr absolutních odchylek v původních jednotkách; je robustní vůči odlehlým hodnotám.</li>
+          <li><b>MSE (střední čtvercová chyba):</b> průměr druhých mocnin odchylek; silně penalizuje velké chyby (jednotkou je čtverec původní jednotky).</li>
+          <li><b>RMSE:</b> odmocnina z MSE, která vrací hodnotu do původních jednotek při zachování vysoké citlivosti na velké chyby.</li>
+          <li><b>Koeficient determinace (R²):</b> udává podíl variability cílové veličiny vysvětlený modelem (1 = perfektní model, 0 = model jen předpovídá průměr).</li>
+        </ul>
+        <div class="formula">MAE = 1/m ∑|yᵢ − ŷᵢ|,   MSE = 1/m ∑(yᵢ − ŷᵢ)²,   RMSE = √MSE,   R² = 1 − SS_res / SS_tot</div>
+      </div>
+    </details>
+  </section>
+  <section class="sec" id="klasifikace">
+    <h2><span>Klasifikace a rozhodovací stromy</span><span class="rng">15–24</span></h2>
+    <details class="q" open id="q15">
+      <summary>
+        <span class="n">15</span>
+        <span class="qt">Vysvětlete, v čem spočívá problém klasifikace a problém regrese.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Klasifikace</b> je úloha učení s učitelem, která zařazuje objekty do <b>diskrétních tříd (kategorií)</b> (např. spam / ne-spam nebo diagnóza nemoci) a hodnotí se úspěšností zařazení (matice záměn, Precision, Recall, F1). <b>Regrese</b> je naopak úloha učení s učitelem, která předpovídá <b>spojitou číselnou hodnotu</b> na reálné ose (např. cenu bytu či venkovní teplotu) a hodnotí se velikostí číselné odchylky (MAE, RMSE, R²).</p>
+      </div>
+    </details>
+    <details class="q" open id="q16">
+      <summary>
+        <span class="n">16</span>
+        <span class="qt">Vysvětlete pojmy klasifikační model, klasifikátor, příznak multi-label a multi-class klasifikace.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Základní terminologie klasifikačních úloh:</p>
+        <ul class="pts">
+          <li><b>Klasifikační model</b> je obecný matematický či algoritmický předpis mapující vstupní příznaky na cílové třídy.</li>
+          <li><b>Klasifikátor</b> je konkrétní natrénovaná instance modelu realizující rozhodování na datech (např. natrénovaný rozhodovací strom či SVM).</li>
+          <li><b>Příznak (feature)</b> je měřitelná vlastnost objektu tvořící jednu složku vstupního vektoru (např. věk pacienta, délka textu).</li>
+          <li><b>Multi-class klasifikace</b> znamená třídění do 3 a více tříd, kdy každý vzorek patří do <b>právě jedné</b> třídy (pes / kočka / králík).</li>
+          <li><b>Multi-label klasifikace</b> znamená, že jednomu vzorku může být přiřazeno <b>více štítků současně</b> (článek má štítky sport i ekonomika).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q17">
+      <summary>
+        <span class="n">17</span>
+        <span class="qt">Jaké metriky se používají k vyhodnocení klasifikačních modelů?</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Klasifikační modely se hodnotí především z <b>matice záměn</b> a křivky ROC:</p>
+        <ul class="pts">
+          <li><b>Správnost (Accuracy):</b> celkový podíl správných predikcí ze všech vzorků; u nevyvážených dat je zavádějící.</li>
+          <li><b>Preciznost (Precision) a Senzitivita (Recall):</b> Precision sleduje podíl skutečně pozitivních mezi označenými, Recall podíl zachycených ze všech skutečně pozitivních.</li>
+          <li><b>Specificita a F1-skóre:</b> Specificita hodnotí správné určení negativních případů; F1-skóre je harmonický průměr Precision a Recall vhodný pro nevyvážená data.</li>
+          <li><b>ROC křivka a AUC:</b> ROC zachycuje vztah TPR a FPR při změně klasifikačního prahu; plocha pod křivkou (AUC) hodnotí rozlišovací schopnost modelu nezávisle na prahu (1 = dokonalý, 0,5 = náhoda).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q18">
+      <summary>
+        <span class="n">18</span>
+        <span class="qt">Vysvětlete pojmy matice záměn, správnost, preciznost, senzitivita, specificita.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Matice záměn</b> je tabulka porovnávající skutečné třídy s predikcemi modelu (stavy TP, TN, FP, FN), z níž se odvozují klíčové metriky:</p>
+        <ul class="pts">
+          <li><b>Správnost (Accuracy)</b> je podíl všech správných predikcí ze všech vzorků.</li>
+          <li><b>Preciznost (Precision)</b> je podíl skutečně pozitivních mezi všemi, které model označil jako pozitivní (hlídá falešné poplachy).</li>
+          <li><b>Senzitivita (Recall / úplnost)</b> je podíl zachycených pozitivních případů ze všech skutečně pozitivních (klíčové v medicíně).</li>
+          <li><b>Specificita</b> je podíl správně rozpoznaných negativních případů ze všech skutečně negativních.</li>
+        </ul>
+        <div class="formula">Accuracy = (TP+TN)/(TP+TN+FP+FN),  Precision = TP/(TP+FP)
+Recall = TP/(TP+FN),  Specificity = TN/(TN+FP)</div>
+        <div class="tbl"><table><thead><tr><th>Skutečnost \ Predikce</th><th>Pozitivní (ŷ = 1)</th><th>Negativní (ŷ = 0)</th></tr></thead><tbody><tr><th scope="row">Skutečně Pozitivní</th><td><b>TP</b> (True Positive)</td><td><b>FN</b> (chyba II. druhu)</td></tr><tr><th scope="row">Skutečně Negativní</th><td><b>FP</b> (chyba I. druhu)</td><td><b>TN</b> (True Negative)</td></tr></tbody></table></div>
+      </div>
+    </details>
+    <details class="q" open id="q19">
+      <summary>
+        <span class="n">19</span>
+        <span class="qt">Vysvětlete, jak se liší matice záměn v případě binární klasifikace a při klasifikace do více než dvou tříd.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">U <b>binární klasifikace</b> má matice záměn pevný rozměr <b>2×2</b> se čtyřmi stavy (TP, FP, FN, TN). Při klasifikaci do <code>K</code> tříd má matice rozměr <b>K×K</b>: prvky na <b>hlavní diagonále</b> udávají počty správně zařazených vzorků každé třídy a <b>mimodiagonální prvky</b> přesně ukazují, která třída byla s kterou zaměněna. Metriky jako Precision či Recall se pak počítají pro každou třídu zvlášť (One-vs-Rest) a zprůměrují se (Macro nebo Micro průměr).</p>
+      </div>
+    </details>
+    <details class="q" open id="q20">
+      <summary>
+        <span class="n">20</span>
+        <span class="qt">Vysvětlete princip logistické regrese.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Logistická regrese</b> je klasifikační model, který nejprve spočítá lineární kombinaci příznaků <code>z = wᵀx</code> a poté ji pomocí <b>sigmoidální funkce</b> převede do intervalu <code>(0, 1)</code> jako odhad pravděpodobnosti příslušnosti ke třídě 1. Při běžném prahu 0,5 zařadí vzorek do třídy 1, pokud je pravděpodobnost alespoň 0,5 (tedy <code>wᵀx ≥ 0</code>). Váhy se učí minimalizací křížové entropie (Log-Loss) metodou gradientního sestupu.</p>
+        <div class="formula">P(y = 1 | x) = σ(wᵀx) = 1 / (1 + e⁻ʷᵀˣ)</div>
+        <figure class="fig"><svg viewBox="0 0 320 140" role="img" aria-label="Sigmoidální funkce logistické regrese"><line class="g-axis" x1="30" y1="120" x2="300" y2="120"/><line class="g-axis" x1="160" y1="10" x2="160" y2="125"/><line class="g-div" x1="30" y1="20" x2="300" y2="20"/><line class="g-div" x1="30" y1="70" x2="300" y2="70"/><text class="g-txt" x="22" y="124" text-anchor="end">0,0</text><text class="g-txt" x="22" y="74" text-anchor="end">0,5</text><text class="g-txt" x="22" y="24" text-anchor="end">1,0</text><text class="g-txt" x="160" y="136" text-anchor="middle">z = 0</text><text class="g-txt" x="40" y="136" text-anchor="middle">-6</text><text class="g-txt" x="280" y="136" text-anchor="middle">+6</text><text class="g-txt" x="300" y="112" text-anchor="end">z = wᵀx</text><text class="g-txt" x="165" y="18" text-anchor="start">σ(z)</text><path class="g-line" fill="none" d="M 30,119 C 90,118 130,110 160,70 C 190,30 230,22 300,21"/><circle cx="160" cy="70" r="3.5" fill="var(--accent)"/><text class="g-txt" x="170" y="65">práh 0,5</text></svg><figcaption>Průběh sigmoidy σ(z): pro z ≥ 0 je pravděpodobnost ≥ 0,5 (třída 1)</figcaption></figure>
+      </div>
+    </details>
+    <details class="q" open id="q21">
+      <summary>
+        <span class="n">21</span>
+        <span class="qt">Vysvětlete rozdíl mezi lineární a logistickou regresí.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Lineární regrese</b> řeší regresi – prokládá data přímkou a předpovídá neomezenou spojitou hodnotu při minimalizaci MSE (řešitelné i analyticky normální rovnicí). <b>Logistická regrese</b> navzdory názvu řeší klasifikaci – převádí výstup sigmoidou na pravděpodobnost v intervalu <code>(0, 1)</code> a trénuje se iteračně minimalizací křížové entropie (Log-Loss).</p>
+        <div class="tbl"><table><thead><tr><th>Kritérium</th><th>Lineární regrese</th><th>Logistická regrese</th></tr></thead><tbody><tr><td><b>Úloha</b></td><td>Regrese (spojitá hodnota)</td><td>Klasifikace (diskrétní třídy)</td></tr><tr><td><b>Výstup</b></td><td>Reálné číslo (−∞, +∞)</td><td>Pravděpodobnost (0, 1) → třída</td></tr><tr><td><b>Funkce</b></td><td>Přímka / nadrovina</td><td>Sigmoida (S-křivka)</td></tr><tr><td><b>Chybová funkce</b></td><td>MSE</td><td>Křížová entropie (Log-Loss)</td></tr></tbody></table></div>
+      </div>
+    </details>
+    <details class="q" open id="q22">
+      <summary>
+        <span class="n">22</span>
+        <span class="qt">Vysvětlete princip klasifikace pomocí rozhodovacího stromu.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Rozhodovací strom</b> je klasifikační model, který zařazuje nový objekt postupným průchodem shora dolů od <b>kořenového uzlu</b> přes <b>vnitřní rozhodovací uzly</b> (testující vždy jeden příznak, např. <code>xⱼ ≤ t</code>) a příslušné <b>větve</b> až do koncového <b>listu</b>, který nese výslednou třídu. Velkou výhodou stromu je snadná interpretovatelnost, protože každou cestu lze přímo přečíst jako pravidlo IF-THEN.</p>
+        <figure class="fig"><svg viewBox="0 0 320 150" role="img" aria-label="Struktura rozhodovacího stromu"><rect x="110" y="10" width="100" height="30" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text class="g-txt" x="160" y="29" text-anchor="middle" font-weight="600" fill="var(--strong)">Kořen (Test 1)</text><line class="g-line" x1="130" y1="40" x2="80" y2="70"/><line class="g-line" x1="190" y1="40" x2="240" y2="70"/><text class="g-txt" x="95" y="52">ANO</text><text class="g-txt" x="225" y="52">NE</text><rect x="30" y="70" width="100" height="30" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/><text class="g-txt" x="80" y="89" text-anchor="middle">Uzel (Test 2)</text><rect x="190" y="70" width="100" height="30" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/><text class="g-txt" x="240" y="89" text-anchor="middle" fill="var(--accent)">List: Třída B</text><line class="g-line" x1="60" y1="100" x2="40" y2="125"/><line class="g-line" x1="100" y1="100" x2="120" y2="125"/><rect x="10" y="125" width="60" height="22" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/><text class="g-txt" x="40" y="140" text-anchor="middle" fill="var(--accent)">Třída A</text><rect x="90" y="125" width="60" height="22" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/><text class="g-txt" x="120" y="140" text-anchor="middle" fill="var(--accent)">Třída B</text></svg><figcaption>Průchod rozhodovacím stromem od kořene přes testy až do listu s třídou</figcaption></figure>
+      </div>
+    </details>
+    <details class="q" open id="q23">
+      <summary>
+        <span class="n">23</span>
+        <span class="qt">Popište induktivní tvorbu rozhodovacího stromu.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Strom se staví <b>shora dolů (TDIDT – např. ID3, C4.5, CART)</b> jako hladový rekurzivní algoritmus typu rozděl a panuj. V každém uzlu vyzkouší všechny příznaky a dělicí prahy a vybere takové rozdělení, které nejvíce zvýší čistotu poduzlů – podle <b>informačního zisku / entropie</b> (ID3, C4.5) nebo <b>Giniho indexu</b> (CART). Data se podle pravidla rozdělí a postup se opakuje, dokud nejsou uzly čisté (jedna třída), nedojdou příznaky nebo nenastane omezení hloubky či minimálního počtu vzorků.</p>
+      </div>
+    </details>
+    <details class="q" open id="q24">
+      <summary>
+        <span class="n">24</span>
+        <span class="qt">Vysvětlete pojem overfitting ve vztahu ke klasifikačnímu modelu.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Overfitting (přeučení)</b> znamená, že se model příliš přizpůsobí trénovacím datům včetně šumu a náhodných odchylek, takže má téměř nulovou chybu na trénovací sadě, ale na nových datech selhává (ztrácí schopnost generalizace). U rozhodovacích stromů k tomu vede neomezený růst větví až na jednotlivé vzorky; brání se tomu <b>pre-pruningem</b> (omezení hloubky či velikosti listů), <b>post-pruningem</b> (zpětné ořezání), křížovou validací nebo použitím souborů stromů (Random Forest, boosting).</p>
+      </div>
+    </details>
+  </section>
+  <section class="sec" id="shlukovani">
+    <h2><span>Shluková analýza</span><span class="rng">25–32</span></h2>
+    <details class="q" open id="q25">
+      <summary>
+        <span class="n">25</span>
+        <span class="qt">Vysvětlete, co je cílem shlukové analýzy.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Cílem <b>shlukové analýzy (učení bez učitele)</b> je rozdělit neoznačený dataset do disjunktních homogenních skupin (shluků) tak, aby byly objekty <b>uvnitř každého shluku co nejpodobnější</b> a objekty z <b>různých shluků co nejodlišnější</b>. Řeší se přitom dvě hlavní optimalizační otázky: kolik shluků má vzniknout a jak do nich jednotlivé objekty přiřadit.</p>
+      </div>
+    </details>
+    <details class="q" open id="q26">
+      <summary>
+        <span class="n">26</span>
+        <span class="qt">Uveďte, jaké metriky se používají k měření vzdáleností objektů při shlukové analýze.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Matematická <b>metrika vzdálenosti</b> musí splňovat nezápornost, symetrii a trojúhelníkovou nerovnost. Při shlukování se nejčastěji používají:</p>
+        <ul class="pts">
+          <li><b>Eukleidovská vzdálenost (L₂):</b> přímá vzdušná vzdálenost dvou bodů v prostoru.</li>
+          <li><b>Manhattanská vzdálenost (L₁):</b> součet absolutních rozdílů po jednotlivých souřadnicových osách.</li>
+          <li><b>Kosinová podobnost:</b> měří úhel mezi vektory bez ohledu na jejich délku (vhodná hlavně pro texty).</li>
+          <li><b>Editační vzdálenost (Levenshtein):</b> nejmenší počet operací vložení, smazání a záměny znaku mezi dvěma řetězci (např. DNA).</li>
+        </ul>
+        <div class="formula">d₂(x,y) = √∑(xᵢ − yᵢ)²,   d₁(x,y) = ∑|xᵢ − yᵢ|,   cos(x,y) = (∑ xᵢyᵢ) / (√∑xᵢ² · √∑yᵢ²)</div>
+      </div>
+    </details>
+    <details class="q" open id="q27">
+      <summary>
+        <span class="n">27</span>
+        <span class="qt">Kategorizujte metody shlukování.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Podle struktury výsledku se shlukovací metody dělí na <b>hierarchické</b> (vytvářejí stromovou hierarchii podmnožin – dendrogram) a <b>nehierarchické</b> (vytvářejí plochý systém disjunktních množin):</p>
+        <ul class="pts">
+          <li><b>Hierarchické aglomerativní (zdola nahoru):</b> slučují jednotlivé objekty postupně do větších celků.</li>
+          <li><b>Hierarchické divizní (shora dolů):</b> rozdělují jeden výchozí celek na menší shluky.</li>
+          <li><b>Nehierarchické centroidové (K-means):</b> přiřazují body k předem zvolenému počtu <code>k</code> středů.</li>
+          <li><b>Nehierarchické hustotní (DBSCAN):</b> hledají souvislé husté oblasti a oddělují šum.</li>
+        </ul>
+        <div class="tbl"><table><thead><tr><th>Metoda</th><th>Počet shluků předem</th><th>Tvar shluků</th><th>Práce se šumem</th></tr></thead><tbody><tr><td><b>Hierarchické</b></td><td>Ne (řez dendrogramu)</td><td>Dle linkage</td><td>Zahrne vše</td></tr><tr><td><b>K-means</b></td><td>Ano (parametr k)</td><td>Kulovité / konvexní</td><td>Citlivé na šum</td></tr><tr><td><b>DBSCAN</b></td><td>Ne (určí hustota)</td><td>Libovolné i vnořené</td><td>Detekuje a vyřadí</td></tr></tbody></table></div>
+      </div>
+    </details>
+    <details class="q" open id="q28">
+      <summary>
+        <span class="n">28</span>
+        <span class="qt">Popište algoritmus hierarchického shlukování.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Hierarchické shlukování</b> vytváří stromovou hierarchii shluků zvanou <b>dendrogram</b>, z níž výsledné shluky získáme vodorovným oříznutím. Postup může být <b>aglomerativní</b> (slučování zdola nahoru) nebo <b>divizní</b> (dělení shora dolů):</p>
+        <ul class="pts">
+          <li><b>Aglomerativní postup:</b> každý objekt začíná jako samostatný shluk a v každém kroku se spojí dva nejbližší shluky, dokud nevznikne jediný celek.</li>
+          <li><b>Měření vzdálenosti shluků (linkage):</b> nejbližší soused (<i>single</i>), nejvzdálenější soused (<i>complete</i>), průměr (<i>average</i>) nebo vzdálenost centroidů.</li>
+          <li><b>Vlastnosti:</b> plně deterministické a nevyžaduje znát <code>k</code> předem, ale složitost <code>O(n²)</code> ho omezuje u velkých dat.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q29">
+      <summary>
+        <span class="n">29</span>
+        <span class="qt">Popište shlukovací algoritmus k-means.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>K-means</b> je rychlý nehierarchický algoritmus (složitost <code>O(n)</code>), který rozděluje data do předem zadaného počtu <code>k</code> shluků kolem jejich středů (centroidů):</p>
+        <ul class="pts">
+          <li>Zvolí se počet shluků <code>k</code> (např. metodou lokte / Elbow) a inicializuje se <code>k</code> centroidů (náhodně – Forgy, nebo lépe co nejdále od sebe – <b>K-means++</b>).</li>
+          <li>Každý objekt se přiřadí k nejbližšímu centroidu (eukleidovská vzdálenost).</li>
+          <li>Poloha každého centroidu se přepočítá jako aritmetický průměr všech bodů v jeho shluku.</li>
+          <li>Kroky 2 a 3 se opakují, dokud neustanou přesuny objektů mezi shluky (minimalizace součtu čtverců vzdáleností WCSS).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q30">
+      <summary>
+        <span class="n">30</span>
+        <span class="qt">Vysvětlete algoritmus DBSCAN.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>DBSCAN</b> je hustotní shlukovací algoritmus, který propojuje body podle <b>lokální hustoty</b> pomocí parametrů <code>ε</code> (poloměr okolí) a <code>minPts</code> (min. počet sousedů). Nevyžaduje zadat počet shluků, najde libovolné i vnořené tvary a vyřazuje šum, ale hůře zvládá data s velmi rozdílnou hustotou:</p>
+        <ul class="pts">
+          <li><b>Jádrový bod (core):</b> má ve svém <code>ε</code>-okolí alespoň <code>minPts</code> bodů.</li>
+          <li><b>Dosažitelný / hraniční bod (border):</b> leží v okolí jádrového bodu, ale sám nemá dostatek sousedů.</li>
+          <li><b>Šum (noise):</b> není ani jádrový, ani dosažitelný z žádného jádrového bodu.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q31">
+      <summary>
+        <span class="n">31</span>
+        <span class="qt">Vysvětlete pojmy shluk, centroid, obrys shluku.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Tři klíčové pojmy shlukové analýzy:</p>
+        <ul class="pts">
+          <li><b>Shluk (klastr)</b> je homogenní skupina objektů, které si jsou navzájem podobné více než objektům v ostatních skupinách.</li>
+          <li><b>Centroid</b> je střed (těžiště) shluku daný aritmetickým průměrem souřadnic všech jeho objektů.</li>
+          <li><b>Obrys shluku (Silhouette koeficient)</b> je validační míra <code>s(i) ∈ [-1, 1]</code> porovnávající průměrnou vzdálenost objektu ke svému shluku a k nejbližšímu sousednímu shluku (1 = jasné zařazení, 0 = na hranici, záporné = pravděpodobně špatný shluk).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q32">
+      <summary>
+        <span class="n">32</span>
+        <span class="qt">Uveďte alespoň dvě aplikační oblasti nebo úlohy, v nichž lze uplatnit shlukovací metody.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Shlukovací metody se v praxi využívají například v těchto úlohách:</p>
+        <ul class="pts">
+          <li><b>Segmentace zákazníků (marketing):</b> rozdělení klientů podle příjmů, demografie a útraty pro cílení kampaní a cenotvorbu.</li>
+          <li><b>Komprese a segmentace obrazu:</b> ztrátová redukce barev pixelů (např. na 64 shluků v K-means) nebo oddělení objektů v obraze v medicíně a autonomních vozidlech.</li>
+          <li><b>Fylogenetické stromy v bioinformatice:</b> hierarchické shlukování DNA sekvencí pro určování příbuznosti druhů či virů.</li>
+          <li><b>Analýza dokumentů a detekce anomálií:</b> tematické seskupování textů a odhalování odlehlých hodnot.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="sec" id="anomalie">
+    <h2><span>Detekce anomálií</span><span class="rng">33–39</span></h2>
+    <details class="q" open id="q33">
+      <summary>
+        <span class="n">33</span>
+        <span class="qt">Vysvětlete pojem anomálie, uveďte zdroje anomálií v datech, popište druhy anomálií.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Anomálie (outlier)</b> je vzácný objekt výrazně odlišný od normálních hodnot (<i>inliers</i>), který často ukazuje na zásadní událost či problém. Zdrojem anomálií bývá buď <b>skutečná odlišnost od normálu</b> (nemoc, podvod), <b>chyba měření či sběru dat</b>, nebo <b>přirozeně výjimeční jedinci</b> z konců Gaussovského rozdělení. Rozlišujeme tři druhy anomálií:</p>
+        <ul class="pts">
+          <li><b>Bodová anomálie</b> je jedna výrazně extrémní hodnota (např. podezřele vysoká platba).</li>
+          <li><b>Kontextová (podmíněná) anomálie</b> je hodnota neobvyklá až v daném kontextu času, místa či profilu (např. 30 °C v lednu).</li>
+          <li><b>Hromadná anomálie</b> je celá sekvence či skupina hodnot tvořící abnormální vzor, ačkoliv jednotlivé hodnoty nevybočují (např. arytmie na EKG).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q34">
+      <summary>
+        <span class="n">34</span>
+        <span class="qt">Kategorizujte metody detekce anomálií.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Podle <b>dostupnosti označených dat</b> se metody dělí na tři skupiny (podle <b>typu výstupu</b> pak dávají buď <b>binární zařazení</b> normální/anomální, nebo <b>skóre odlehlosti</b> vyžadující práh):</p>
+        <ul class="pts">
+          <li><b>Supervised:</b> data obsahují štítky normálních i anomálních případů (binární klasifikace nevyvážených tříd).</li>
+          <li><b>Unsupervised:</b> data nejsou označena; používají se statistické metody (Z-score), metody sousedů a hustoty (LOF), shlukování či Isolation Forest.</li>
+          <li><b>Semi-supervised:</b> označeny jsou pouze normální hodnoty, podle nichž se model učí hranici normality (např. One-class SVM).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q35">
+      <summary>
+        <span class="n">35</span>
+        <span class="qt">Popište detekci anomálií statistickou metodou.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Statistická metoda u jednorozměrných dat předpokládá normální rozdělení a převede každou hodnotu na <b>Z-skóre</b>, tedy počet směrodatných odchylek od průměru. Hodnoty, jejichž <code>|Z|</code> překročí zvolený práh (typicky <b>3</b> podle pravidla 3σ, mimo něž leží jen ~0,3 % dat), se označí jako anomálie.</p>
+        <div class="formula">Z = (x − μ) / σ</div>
+      </div>
+    </details>
+    <details class="q" open id="q36">
+      <summary>
+        <span class="n">36</span>
+        <span class="qt">Vysvětlete algoritmus LOF.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>LOF (Local Outlier Factor)</b> je metoda bez učitele, která porovnává <b>lokální hustotu bodu</b> s hustotami jeho <code>k</code> nejbližších sousedů. Odhalí lokální anomálie poblíž hustých shluků, nevýhodou je absence pevného prahu:</p>
+        <ul class="pts">
+          <li><b>Výpočet:</b> určí se <code>k</code>-vzdálenost, dosažitelná vzdálenost, lokální dosažitelná hustota (<code>lrd</code>) a výsledné LOF skóre jako poměr průměrné <code>lrd</code> sousedů k <code>lrd</code> bodu.</li>
+          <li><b>Interpretace:</b> <code>LOF ≈ 1</code> (či méně) znamená normální bod, zatímco <b><code>LOF &gt; 1</code></b> značí řidší okolí, tedy lokální anomálii.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q37">
+      <summary>
+        <span class="n">37</span>
+        <span class="qt">Vysvětlete algoritmus Isolation Forest.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Isolation Forest</b> je stromový algoritmus detekce anomálií bez učitele založený na tom, že anomálií je málo a leží stranou od zbytku dat, takže je lze oddělit mnohem menším počtem náhodných řezů než běžné body. Algoritmus postaví les náhodných binárních stromů (<i>iTrees</i>), kde každý uzel náhodně vybere příznak i dělicí hodnotu. <b>Průměrná délka cesty od kořene k listu</b> určuje míru normality – anomálie jsou izolovány velmi rychle (krátká cesta), zatímco běžné body v hustých shlucích vyžadují mnoho dělení (dlouhá cesta).</p>
+      </div>
+    </details>
+    <details class="q" open id="q38">
+      <summary>
+        <span class="n">38</span>
+        <span class="qt">Uveďte alespoň dvě aplikační oblasti nebo úlohy, v nichž lze uplatnit detekci anomálií.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Detekce anomálií se využívá zejména v těchto oblastech:</p>
+        <ul class="pts">
+          <li><b>Finanční podvody:</b> odhalování podvodných transakcí platebními kartami, úvěrových a pojistných podvodů v reálném čase.</li>
+          <li><b>Zdravotnictví:</b> diagnostika vzácných nemocí, analýza EKG a odhalování chyb v léčbě.</li>
+          <li><b>Průmysl a kyberbezpečnost:</b> detekce vad materiálu, poruch zařízení, neobvyklé spotřeby energie a síťových útoků.</li>
+          <li><b>Zpracování obrazu:</b> vyhledávání neobvyklých jevů v kamerových záznamech či satelitních snímcích.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q39">
+      <summary>
+        <span class="n">39</span>
+        <span class="qt">Jaké metriky se používají k vyhodnocení modelů detekujících anomálie?</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Protože anomálie tvoří jen zlomek procenta dat, celková správnost (Accuracy) je zavádějící (model označující vše za normální by měl 99 % správnost a 0 % záchyt). Proto se používá <b>matice záměn</b> a z ní <b>úplnost / vybavení (Recall)</b> jako podíl zachycených anomálií, <b>přesnost (Precision)</b> hlídající falešné poplachy a jejich harmonický průměr <b>F-míra (F1-skóre)</b>.</p>
+      </div>
+    </details>
+  </section>
+  <section class="sec" id="pca">
+    <h2><span>Redukce dimenzionality a PCA</span><span class="rng">40–43</span></h2>
+    <details class="q" open id="q40">
+      <summary>
+        <span class="n">40</span>
+        <span class="qt">Vysvětlete význam redukce dimenzionality dat v rámci strojového učení.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Redukce dimenzionality</b> znamená zjednodušení dat na menší počet příznaků – buď <b>výběrem nejdůležitějších původních proměnných</b> (feature selection), nebo <b>extrakcí nových kombinovaných příznaků</b> (feature extraction, např. BMI z výšky a váhy či PCA). Brání tak tzv. <b>prokletí dimenzionality</b> (curse of dimensionality), omezuje šum a riziko přeučení, zrychluje trénování modelů a umožňuje vizualizaci dat.</p>
+      </div>
+    </details>
+    <details class="q" open id="q41">
+      <summary>
+        <span class="n">41</span>
+        <span class="qt">Vysvětlete princip analýzy hlavních komponent.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Analýza hlavních komponent (PCA)</b> je lineární transformace bez učitele, která nahradí korelované příznaky menším počtem <b>vzájemně kolmých (nekorelovaných) hlavních komponent</b>. První komponenta míří ve směru největšího rozptylu dat a každá další je kolmá na předchozí a zachycuje maximum zbývajícího rozptylu (minimalizuje kolmou chybu projekce). Algoritmus data standardizuje, spočítá kovarianční matici, pomocí SVD získá vlastní vektory a promítne data do prvních <code>k</code> komponent (typicky tak, aby zachovaly ~90–95 % rozptylu).</p>
+      </div>
+    </details>
+    <details class="q" open id="q42">
+      <summary>
+        <span class="n">42</span>
+        <span class="qt">Vysvětlete rozdíl mezi analýzou hlavních komponent a lineární regresí.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Lineární regrese</b> je učení s učitelem – rozlišuje vstupy <code>x</code> a cílovou proměnnou <code>y</code> a minimalizuje <b>vertikální vzdálenost</b> bodů od regresní přímky (chybu predikce <code>y</code>). <b>PCA</b> je naopak učení bez učitele – žádná výstupní proměnná neexistuje, všechny příznaky jsou rovnocenné a metoda minimalizuje <b>kolmou (ortogonální) vzdálenost</b> bodů od nové osy, na kterou data promítá.</p>
+      </div>
+    </details>
+    <details class="q" open id="q43">
+      <summary>
+        <span class="n">43</span>
+        <span class="qt">Uveďte alespoň dvě aplikační oblasti nebo úlohy, v nichž lze uplatnit analýzu hlavních komponent.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">PCA se v praxi nejčastěji používá pro:</p>
+        <ul class="pts">
+          <li><b>Rozpoznávání obličejů (Eigenfaces):</b> zmenšení fotografií z ~3000 na 150 komponent (20× méně dat, &gt;95 % rozptylu) jako vstup pro klasifikátor SVM.</li>
+          <li><b>Odfiltrování šumu z obrazů:</b> projekce zašuměných číslic (dataset Digits) do hlavních komponent a zpětná rekonstrukce čistšího obrázku.</li>
+          <li><b>Vizualizaci vícerozměrných dat:</b> převod 4D dat (Iris) nebo desítek ekonomických či bankovních ukazatelů do 2D grafu.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="sec" id="svm">
+    <h2><span>Metoda podpůrných vektorů (SVM)</span><span class="rng">44–49</span></h2>
+    <details class="q" open id="q44">
+      <summary>
+        <span class="n">44</span>
+        <span class="qt">Vysvětlete princip analýzy metody podpůrných vektorů (SVM).</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Metoda podpůrných vektorů (SVM)</b> je algoritmus učení s učitelem, který v prostoru příznaků hledá <b>dělící nadrovinu</b> oddělující třídy s <b>maximálním odstupem (šířkou pásma)</b>. Polohu nadroviny určují pouze nejbližší hraniční body (<b>podpůrné vektory</b>), takže je model odolnější vůči vzdáleným anomáliím než logistická regrese. Optimalizace vždy najde globální optimum a díky měkké hranici a jádrovému triku zvládá i zašuměná a nelineární data.</p>
+      </div>
+    </details>
+    <details class="q" open id="q45">
+      <summary>
+        <span class="n">45</span>
+        <span class="qt">Vysvětlete pojmy dělící nadrovina, podpůrný vektor, maximální rozpětí, klasifikátor (v souvislosti se SVM).</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Základní pojmy metody SVM:</p>
+        <ul class="pts">
+          <li><b>Dělící nadrovina</b> je rozhodovací hranice (ve 2D přímka, ve 3D rovina), která odděluje třídy a podle níž se klasifikují nové příklady.</li>
+          <li><b>Podpůrný vektor</b> je jeden z mála trénovacích bodů ležících nejblíže nadrovině, které vymezují pásmo a definují celý model.</li>
+          <li><b>Maximální rozpětí (maximum margin)</b> je největší možná kolmá šířka bezpečnostního pásma mezi nadrovinou a nejbližšími body tříd.</li>
+          <li><b>Klasifikátor</b> je v SVM rozhodovací pravidlo určující třídu podle znaménka polohy bodu vůči nadrovině (rozlišuje se <i>maximal margin classifier</i>, <i>support vector classifier</i> a nelineární <i>SVM</i>).</li>
+        </ul>
+        <div class="formula">Nadrovina: w · x + b = 0,   Klasifikátor: ŷ = sgn(w · x + b)</div>
+        <figure class="fig"><svg viewBox="0 0 320 140" role="img" aria-label="Dělící nadrovina, podpůrné vektory a maximální rozpětí SVM"><line class="g-axis" x1="26" y1="122" x2="300" y2="122"/><line class="g-axis" x1="26" y1="14" x2="26" y2="122"/><line class="g-line" x1="65" y1="115" x2="255" y2="20"/><line class="g-div" x1="40" y1="102" x2="230" y2="7"/><line class="g-div" x1="90" y1="128" x2="280" y2="33"/><circle cx="80" cy="40" r="4" fill="var(--accent)"/><circle cx="105" cy="28" r="4" fill="var(--accent)"/><circle cx="62" cy="65" r="4" fill="var(--accent)"/><circle cx="110" cy="67" r="4.5" fill="var(--accent)" stroke="var(--strong)" stroke-width="1.5"/><circle cx="170" cy="37" r="4.5" fill="var(--accent)" stroke="var(--strong)" stroke-width="1.5"/><rect x="215" y="90" width="8" height="8" fill="var(--muted)"/><rect x="255" y="78" width="8" height="8" fill="var(--muted)"/><rect x="195" y="102" width="8" height="8" fill="var(--muted)"/><rect x="180" y="79" width="8" height="8" fill="var(--muted)" stroke="var(--strong)" stroke-width="1.5"/><text class="g-txt" x="262" y="24">nadrovina</text><text class="g-txt" x="155" y="117">podpůrné vektory (ohraničené)</text><text class="g-txt" x="295" y="135" text-anchor="end">x₁</text><text class="g-txt" x="18" y="20" text-anchor="end">x₂</text></svg><figcaption>Optimální dělící nadrovina maximalizuje šířku pásma (margin) vymezeného podpůrnými vektory</figcaption></figure>
+      </div>
+    </details>
+    <details class="q" open id="q46">
+      <summary>
+        <span class="n">46</span>
+        <span class="qt">Vysvětlete pojmy separabilní a neseparabilní data, nakreslete příklady.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Separabilní data</b> jsou data, která lze beze zbytku oddělit rozhodovací hranicí – buď rovnou přímkou/nadrovinou (<b>lineárně separabilní</b>), nebo zakřivenou hranicí po převodu do vyšší dimenze (<b>nelineárně separabilní</b>). <b>Neseparabilní data</b> jsou data, u nichž se třídy kvůli šumu či povaze dat překrývají a bezchybná dělicí hranice v původním prostoru neexistuje (řeší se měkkou hranicí tolerující část chyb).</p>
+        <figure class="fig"><svg viewBox="0 0 360 120" role="img" aria-label="Separabilní a neseparabilní data"><line class="g-axis" x1="12" y1="95" x2="108" y2="95"/><line class="g-axis" x1="12" y1="15" x2="12" y2="95"/><line class="g-line" x1="25" y1="88" x2="98" y2="20"/><circle cx="32" cy="35" r="3" fill="var(--accent)"/><circle cx="44" cy="28" r="3" fill="var(--accent)"/><circle cx="28" cy="52" r="3" fill="var(--accent)"/><circle cx="52" cy="42" r="3" fill="var(--accent)"/><circle cx="40" cy="55" r="3" fill="var(--accent)"/><rect x="70" y="65" width="5.5" height="5.5" fill="var(--muted)"/><rect x="82" y="55" width="5.5" height="5.5" fill="var(--muted)"/><rect x="64" y="78" width="5.5" height="5.5" fill="var(--muted)"/><rect x="88" y="74" width="5.5" height="5.5" fill="var(--muted)"/><rect x="76" y="82" width="5.5" height="5.5" fill="var(--muted)"/><text class="g-txt" x="60" y="112" text-anchor="middle">Lineárně separabilní</text><line class="g-axis" x1="132" y1="95" x2="228" y2="95"/><line class="g-axis" x1="132" y1="15" x2="132" y2="95"/><circle cx="180" cy="55" r="21" fill="none" class="g-line"/><circle cx="174" cy="50" r="3" fill="var(--accent)"/><circle cx="186" cy="52" r="3" fill="var(--accent)"/><circle cx="179" cy="61" r="3" fill="var(--accent)"/><circle cx="182" cy="45" r="3" fill="var(--accent)"/><rect x="148" y="26" width="5.5" height="5.5" fill="var(--muted)"/><rect x="204" y="28" width="5.5" height="5.5" fill="var(--muted)"/><rect x="145" y="75" width="5.5" height="5.5" fill="var(--muted)"/><rect x="208" y="72" width="5.5" height="5.5" fill="var(--muted)"/><rect x="177" y="21" width="5.5" height="5.5" fill="var(--muted)"/><rect x="176" y="82" width="5.5" height="5.5" fill="var(--muted)"/><text class="g-txt" x="180" y="112" text-anchor="middle">Nelineárně separabilní</text><line class="g-axis" x1="252" y1="95" x2="348" y2="95"/><line class="g-axis" x1="252" y1="15" x2="252" y2="95"/><line class="g-div" x1="264" y1="88" x2="338" y2="20"/><circle cx="274" cy="36" r="3" fill="var(--accent)"/><circle cx="288" cy="30" r="3" fill="var(--accent)"/><circle cx="272" cy="54" r="3" fill="var(--accent)"/><circle cx="305" cy="56" r="3" fill="var(--accent)"/><circle cx="315" cy="66" r="3" fill="var(--accent)"/><rect x="286" y="42" width="5.5" height="5.5" fill="var(--muted)"/><rect x="318" y="48" width="5.5" height="5.5" fill="var(--muted)"/><rect x="302" y="72" width="5.5" height="5.5" fill="var(--muted)"/><rect x="328" y="74" width="5.5" height="5.5" fill="var(--muted)"/><rect x="278" y="68" width="5.5" height="5.5" fill="var(--muted)"/><text class="g-txt" x="300" y="112" text-anchor="middle">Neseparabilní</text></svg><figcaption>Tři případy oddělitelnosti tříd: přímkou (vlevo), křivkou (uprostřed) a překrývající se data (vpravo)</figcaption></figure>
+      </div>
+    </details>
+    <details class="q" open id="q47">
+      <summary>
+        <span class="n">47</span>
+        <span class="qt">Vysvětlete, v čem se liší lineární SVM pro separabilní a neseparabilní data.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Pro <b>separabilní data</b> používá lineární SVM <b>tvrdou hranici (hard margin)</b>, kdy každý trénovací bod musí ležet na správné straně mimo pásmo bez jediné chyby. Pro <b>neseparabilní (zašuměná) data</b> zavádí <b>měkkou hranici (soft margin)</b> se ztrátovými proměnnými <code>ξᵢ ≥ 0</code> a penalizačním parametrem <b>C</b>, který vyvažuje chyby a šířku pásma – vysoké <code>C</code> chyby přísně trestá (užší pásmo, riziko přeučení), nízké <code>C</code> chyby více toleruje a dává širší, jednodušší hranici.</p>
+        <div class="formula">Hard margin: yᵢ(w · xᵢ + b) ≥ 1   |   Soft margin: yᵢ(w · xᵢ + b) ≥ 1 − ξᵢ</div>
+      </div>
+    </details>
+    <details class="q" open id="q48">
+      <summary>
+        <span class="n">48</span>
+        <span class="qt">Vysvětlete, čím se liší lineární a nelineární SVM.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Lineární SVM</b> odděluje třídy přímo v původním prostoru rovnou nadrovinou, je výpočetně rychlejší a hodí se na lineárně oddělitelná či rozsáhlá textová data. <b>Nelineární SVM</b> využívá <b>jádrový trik (kernel trick)</b> – pomocí jádrové funkce (nejčastěji polynomické <code>poly</code>, Gaussovské radiální bázové funkce <code>rbf</code> s parametrem <code>γ</code>, nebo <code>sigmoid</code>) data implicitně promítne do prostoru vyšší dimenze, kde lze i původně zakřiveně rozložené třídy oddělit rovinou.</p>
+      </div>
+    </details>
+    <details class="q" open id="q49">
+      <summary>
+        <span class="n">49</span>
+        <span class="qt">Uveďte alespoň dvě aplikační oblasti nebo úlohy, v nichž lze uplatnit metodu podpůrných vektorů.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>SVM</b> se výborně hodí pro menší až střední vyčištěná a <b>vysokodimenzionální data</b>:</p>
+        <ul class="pts">
+          <li><b>Klasifikace obrázků a detekce obličeje</b> (včetně rozpoznávání osob v kombinaci s PCA/Eigenfaces).</li>
+          <li><b>Rozpoznávání rukopisu</b> (např. ručně psané číslice v datasetu Digits).</li>
+          <li><b>Kategorizace textových dokumentů</b> na základě vygenerovaného skóre.</li>
+          <li><b>Bioinformatika:</b> klasifikace genů a diagnostika nemocí.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="sec" id="casove-rady">
+    <h2><span>Předpovědní modely a časové řady</span><span class="rng">50–58</span></h2>
+    <details class="q" open id="q50">
+      <summary>
+        <span class="n">50</span>
+        <span class="qt">Vysvětlete účel předpovědních modelů.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Účelem <b>předpovědních modelů</b> je odhadovat budoucí vývoj veličin pro lepší plánování, optimalizaci zdrojů a řízení rizik. V praxi se rozlišuje objektivní <b>forecasting</b> založený na projekci historických dat bez lidské zaujatosti (např. predikce prodeje či poptávky) a subjektivnější <b>prediction</b> zahrnující i intuici a odhad pravděpodobnosti konkrétního výsledku (např. sportovní nebo volební výsledky).</p>
+      </div>
+    </details>
+    <details class="q" open id="q51">
+      <summary>
+        <span class="n">51</span>
+        <span class="qt">Vysvětlete pojem časová řada, popište její složky.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Časová řada</b> je chronologická posloupnost pozorování s časovým razítkem, v níž hodnoty typicky závisejí na předchozích hodnotách (autoregresivnost). Skládá se ze tří základních složek:</p>
+        <ul class="pts">
+          <li><b>Trend</b> je dlouhodobý směr vývoje (lineární růst/pokles nebo nelineární zakřivení).</li>
+          <li><b>Sezónnost</b> znamená pravidelně se opakující vzory v pevných intervalech (den, týden, rok – vliv počasí, svátků či provozní doby).</li>
+          <li><b>Šum (reziduální složka)</b> jsou náhodné nepředvídatelné výkyvy a chyby měření, které nelze vysvětlit trendem ani sezónností.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q52">
+      <summary>
+        <span class="n">52</span>
+        <span class="qt">Vysvětlete rozdíly mezi jednoduchými a hierarchickými časovými řadami z hlediska problému predikce.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">U <b>jednoduché časové řady</b> predikujeme jedinou samostatnou veličinu, zatímco <b>hierarchické časové řady</b> tvoří strom agregovaných úrovní (např. stát → region → prodejna → produkt), kde předpovědi musí součtově sedět napříč úrovněmi. Řeší se čtyřmi přístupy:</p>
+        <ul class="pts">
+          <li><b>Zdola nahoru (Bottom-Up):</b> predikuje se na nejnižší úrovni a výsledky se sčítají nahoru (přesné detaily, ale citlivé na šum).</li>
+          <li><b>Shora dolů (Top-Down):</b> predikuje se celkový agregát a rozpočítá se dolů podle historických podílů (stabilní celek, ale ztráta lokálních specifik).</li>
+          <li><b>Od středu ven (Middle-Out):</b> predikuje se střední úroveň a od ní se sčítá nahoru i rozpočítává dolů.</li>
+          <li><b>Optimální kombinace (rekonciliace):</b> předpoví se všechny úrovně nezávisle a následně se matematicky sladí do konzistentního celku.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q53">
+      <summary>
+        <span class="n">53</span>
+        <span class="qt">Popište tradiční statistické metody predikce časových řad.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Tradiční statistické metody</b> využívají deskriptivní analýzu a předem daná matematická pravidla s dobře vysvětlitelnými prediktory (vhodné např. pro stabilní rychloobrátkové zboží):</p>
+        <ul class="pts">
+          <li><b>Klouzavé průměry:</b> vyhlazují křivku a ukazují trend průměrováním pevného počtu sousedních hodnot – jednoduchý (<b>SMA</b>), exponenciální s vyšší vahou novějších dat (<b>EMA</b>), vyhlazený (<b>SMMA</b>) a lineárně vážený (<b>LWMA</b>).</li>
+          <li><b>ARIMA (a SARIMA / ARIMAX):</b> kombinuje autoregresi (AR), diferencování (I) a klouzavé průměry chyb (MA); rozšíření přidávají sezónnost nebo externí proměnné.</li>
+          <li><b>Lineární regrese a exponenciální vyrovnávání:</b> jednoduché a stabilní modely, které se dlouhodobě osvědčily na menších řadách.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q54">
+      <summary>
+        <span class="n">54</span>
+        <span class="qt">Popište metody strojového učení vhodné pro predikci časových řad.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Metody strojového učení (ML)</b> využívají nelineární minimalizaci chyby a dokážou propojit rozsáhlé datasety s externími faktory (počasí, ceny, události):</p>
+        <ul class="pts">
+          <li><b>Gradientní boosting (XGBoost, LightGBM, CatBoost):</b> sekvenční soubory stromů opravujících chyby předchůdců; dominují moderním benchmarkům.</li>
+          <li><b>Support Vector Regression (SVR):</b> aproximuje spojitou křivku pomocí tolerančního pásma a jádrových funkcí.</li>
+          <li><b>Neuronové sítě a Deep Learning:</b> vícevrstvé sítě (MLP), rekurentní (LSTM, GRU) i konvoluční sítě pro složité nelineární vzorce.</li>
+          <li><b>k-NN regrese a Random Forest:</b> predikce z průměru nejbližších sousedních stavů nebo nezávislých regresních stromů.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q55">
+      <summary>
+        <span class="n">55</span>
+        <span class="qt">Uveďte, jaké metriky se používají k vyhodnocení prediktivních modelů.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Kvalita <b>předpovědních modelů</b> se hodnotí těmito metrikami (přesnější model má nižší chyby a vyšší R²):</p>
+        <ul class="pts">
+          <li><b>RMSE:</b> odmocnina ze střední čtvercové chyby v původních jednotkách; silně trestá velké odchylky.</li>
+          <li><b>MAE:</b> průměr absolutních chyb (reziduí); intuitivní a odolnější vůči outlierům.</li>
+          <li><b>MAPE:</b> průměrná procentuální chyba vhodná pro srovnání různých měřítek (problematická u nulových hodnot).</li>
+          <li><b>Koeficient determinace (R²):</b> bezrozměrný podíl variability vysvětlený modelem (maximum 1).</li>
+          <li><b>WRMSSE:</b> vážená škálovaná chyba ze soutěže M5 zohledňující ekonomický význam jednotlivých řad.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q56">
+      <summary>
+        <span class="n">56</span>
+        <span class="qt">Popište princip metody Support Vector Regression a uveďte, jaké má parametry.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Support Vector Regression (SVR)</b> je regresní obdoba metody SVM, která vytváří kolem regresní křivky <b>toleranční pásmo (ε-tube)</b> o šířce <code>2ε</code> a chyby uvnitř pásma ignoruje. Tvar křivky určují pouze body na okraji nebo mimo pásmo (podpůrné vektory), jejichž vzdálenost od pásma (<i>slack</i>) se penalizuje. Hlavními laděnými parametry jsou:</p>
+        <ul class="pts">
+          <li><b>Kernel (jádro):</b> typ transformace pro nelineární vztahy (lineární, polynomiální, RBF).</li>
+          <li><b>C (penalizační konstanta):</b> rovnováha mezi hladkostí funkce a tolerancí chyb mimo pásmo (vysoké C = těsnější proložení, riziko přetrénování).</li>
+          <li><b>ε (epsilon):</b> šířka tolerančního pásma (větší ε = vyšší odolnost vůči šumu, méně podpůrných vektorů).</li>
+          <li><b>Gamma (γ):</b> parametr pro RBF jádro určující dosah vlivu jednotlivého trénovacího bodu.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q57">
+      <summary>
+        <span class="n">57</span>
+        <span class="qt">Popište princip metod gradientního boostingu, jmenujte alespoň dva algoritmy.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Gradientní boosting</b> je souborová (ensemble) metoda, která staví rozhodovací stromy <b>sekvenčně za sebou</b> (na rozdíl od nezávislých stromů v Random Forest). Každý další strom se učí předpovídat chyby (rezidua) předchozích stromů a jeho oprava se vynásobí tlumicím <b>learning rate</b> a přičte k celkové předpovědi. Nejznámější algoritmy:</p>
+        <ul class="pts">
+          <li><b>XGBoost:</b> rychlý, silně regularizovaný (L1/L2) a široce používaný pro tabulková data.</li>
+          <li><b>LightGBM:</b> extrémně rychlý díky histogramům a růstu stromů po listech (<i>leaf-wise</i>), vhodný pro velmi velká data.</li>
+          <li><b>CatBoost:</b> vyniká nativním zpracováním kategorických proměnných bez složitého kódování a symetrickými stromy.</li>
+        </ul>
+        <div class="formula">F_m(x) = F_{m-1}(x) + η · T_m(x)</div>
+      </div>
+    </details>
+    <details class="q" open id="q58">
+      <summary>
+        <span class="n">58</span>
+        <span class="qt">Uveďte alespoň dvě aplikační oblasti nebo úlohy, v nichž lze uplatnit předpovědní metody pro časové řady.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Předpovědní modely časových řad</b> se v praxi uplatňují například při:</p>
+        <ul class="pts">
+          <li><b>Predikci prodeje v maloobchodu:</b> plánování zásob napříč regiony a prodejnami (např. Walmart v soutěži M5 nebo rychloobrátkové zboží).</li>
+          <li><b>Plánování poptávky ve službách a energetice:</b> předpověď poptávky v systému sdílení jízdních kol (<i>Bike Sharing Demand</i>) či spotřeby elektřiny.</li>
+          <li><b>Finanční analýze:</b> odhad tržních trendů, cen akcií a řízení investičních rizik.</li>
+          <li><b>Environmentálním monitorování:</b> předpovědi počasí, kvality ovzduší či průtoků v řekách.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="sec" id="xai">
+    <h2><span>Vysvětlitelnost (XAI)</span><span class="rng">59–62</span></h2>
+    <details class="q" open id="q59">
+      <summary>
+        <span class="n">59</span>
+        <span class="qt">Uveďte alespoň tři důvody, proč je třeba ve spojitosti s modely strojového učení věnovat pozornost vysvětlitelnosti.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Vysvětlitelnost (XAI)</b> je zásadní ze čtyř hlavních důvodů:</p>
+        <ul class="pts">
+          <li><b>Důvěra:</b> zejména u kritických rozhodnutí (zdravotnictví, finance) musíme vědět, proč model rozhodl daným způsobem.</li>
+          <li><b>Spravedlnost (fairness):</b> umožňuje odhalit zkreslení (<i>bias</i>) v datech a zabránit diskriminaci.</li>
+          <li><b>Debugování chyb:</b> pomáhá zjistit, proč model selhal (např. když reaguje na vodoznak místo na skutečný obsah snímku).</li>
+          <li><b>Právní regulace:</b> naplňuje „právo na vysvětlení“ (GDPR) a požadavky na transparentnost a lidský dohled (AI Act).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q60">
+      <summary>
+        <span class="n">60</span>
+        <span class="qt">Vysvětlete pojem AI Act.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>AI Act</b> je evropský právní rámec pro umělou inteligenci (Nařízení EU 2024/1689, účinné od srpna 2024 s postupným náběhem do roku 2027), který vyvažuje inovace a ochranu společnosti. Dělí AI systémy do <b>čtyř kategorií rizik</b>: <b>nepřijatelné</b> (zakázané, např. sociální skórování), <b>vysoké</b> (zdravotnictví, vzdělávání – přísná bezpečnost, vysvětlitelnost a lidský dohled), <b>omezené</b> (povinnost informovat uživatele o interakci s AI) a <b>minimální</b> (volné použití).</p>
+      </div>
+    </details>
+    <details class="q" open id="q61">
+      <summary>
+        <span class="n">61</span>
+        <span class="qt">Klasifikujte metody vysvětlitelnosti modelů strojového učení.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Rozlišují se <b>vnitřně interpretovatelné modely</b> (srozumitelné samy o sobě, např. lineární regrese, rozhodovací stromy) a <b>post-hoc metody</b> vysvětlující black-box modely až po natrénování, které se dělí do čtyř skupin:</p>
+        <ul class="pts">
+          <li><b>Metody na úrovni příznaků (Feature Attribution):</b> určují přínos jednotlivých vstupů k výstupu (např. SHAP, LIME).</li>
+          <li><b>Vizualizace globálních závislostí (Global Dependence):</b> ukazují, jak se mění predikce při změně vybraných proměnných napříč datasetem.</li>
+          <li><b>Kontrafaktuální vysvětlení:</b> říkají, co by se na vstupu muselo změnit, aby model rozhodl jinak.</li>
+          <li><b>Metody pro počítačové vidění (Saliency Maps / heatmapy):</b> zvýrazňují oblasti obrázku klíčové pro klasifikaci CNN.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q62">
+      <summary>
+        <span class="n">62</span>
+        <span class="qt">Vysvětlete princip metody SHAP (v souvislosti s vysvětlitelností modelů strojového učení).</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>SHAP (SHapley Additive exPlanations)</b> je metoda vysvětlitelnosti vycházející z <b>teorie kooperativních her</b>, kde „hráči“ jsou vstupní příznaky a „výplatou“ predikce modelu. Každému příznaku přiřadí <b>Shapleyho hodnotu</b> vyjadřující jeho průměrný spravedlivý příspěvek napříč všemi koalicemi příznaků:</p>
+        <ul class="pts">
+          <li><b>Vlastnosti:</b> zaručuje úplnost (součet příspěvků odpovídá rozdílu predikce od průměru) a konzistentnost; poskytuje lokální i globální vysvětlení.</li>
+          <li><b>Výpočetní náročnost:</b> obecně střední až vysoká, pro stromové modely však existuje rychlá implementace <code>TreeSHAP</code>.</li>
+          <li><b>Omezení:</b> vysvětluje chování hotového modelu, nikoli kauzální vztahy v realitě.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="sec" id="neuronove-site">
+    <h2><span>Neuronové sítě</span><span class="rng">63–72</span></h2>
+    <details class="q" open id="q63">
+      <summary>
+        <span class="n">63</span>
+        <span class="qt">Popište rozdíly mezi biologickou a umělou neuronovou sítí.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Obě sítě sdílejí inspiraci propojenými neurony, masivním paralelismem a tím, že učení probíhá změnou síly spojů, nikoli samotných neuronů. <b>Umělá neuronová síť</b> však na rozdíl od mozku běží v <b>diskrétních krocích</b>, používá silně <b>zjednodušený matematický model neuronu</b> a učí se z <b>předem daného objemu trénovacích dat</b> namísto průběžné celoživotní plasticity.</p>
+        <div class="tbl"><table><thead><tr><th>Hledisko</th><th>Biologická síť (mozek)</th><th>Umělá síť (ANN)</th></tr></thead><tbody><tr><td><b>Chod</b></td><td>Spojitý, elektrochemický</td><td>Diskrétní výpočetní kroky</td></tr><tr><td><b>Neuron</b></td><td>Složitá živá buňka (~86 mld.)</td><td>Zjednodušená matematická funkce</td></tr><tr><td><b>Učení</b></td><td>Průběžná plasticita z prostředí</td><td>Ladění vah z trénovací sady</td></tr><tr><td><b>Společné</b></td><td colspan="2">Neurony a synapse, učení změnou spojů, masivní paralelismus</td></tr></tbody></table></div>
+      </div>
+    </details>
+    <details class="q" open id="q64">
+      <summary>
+        <span class="n">64</span>
+        <span class="qt">Uveďte základní vlastnosti umělých neuronových sítí.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Čtyři základní vlastnosti <b>umělých neuronových sítí</b> (plus schopnost pracovat s vysokodimenzionálními, zašuměnými i neúplnými daty):</p>
+        <ul class="pts">
+          <li><b>Učení z příkladů:</b> z klasifikovaných i neklasifikovaných dat.</li>
+          <li><b>Nelinearita:</b> díky nelineárním aktivačním funkcím dokážou zachytit složité vztahy.</li>
+          <li><b>Tolerance chyb:</b> při ztrátě části dat či poruše části systému síť funguje dál (např. kosmický výzkum).</li>
+          <li><b>Fungování v reálném čase:</b> po natrénování reagují velmi rychle (autonomní vozidla, drony).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q65">
+      <summary>
+        <span class="n">65</span>
+        <span class="qt">Vysvětlete pojmy neuron, váha, práh, aktivační funkce, bias (v souvislosti s neuronovými sítěmi).</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Základní stavební prvky <b>umělé neuronové sítě</b>:</p>
+        <ul class="pts">
+          <li><b>Neuron</b> je základní výpočetní jednotka s více váženými vstupy a jedním výstupem, která spočítá potenciál a aplikuje aktivační funkci.</li>
+          <li><b>Váha</b> je adaptabilní násobitel vstupu vyjadřující sílu spojení (učením se ladí právě váhy).</li>
+          <li><b>Práh (threshold)</b> je mezní hodnota potenciálu, při jejímž překročení se neuron aktivuje.</li>
+          <li><b>Aktivační (přenosová) funkce</b> je funkce, která převádí potenciál na výstup šířící se sítí a vnáší nelinearitu (skoková, sigmoida, tanh, ReLU).</li>
+          <li><b>Bias (vychýlení)</b> je dodatečný konstantní vstup (+1 s vlastní vahou), který posouvá rozhodovací hranici a umožňuje aktivaci i při nulových vstupech.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q66">
+      <summary>
+        <span class="n">66</span>
+        <span class="qt">Vysvětlete problém zanikajícího gradientu (v souvislosti s neuronovými sítěmi).</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Problém zanikajícího gradientu</b> znamená, že při zpětném šíření chyby v hlubokých sítích s aktivačními funkcemi jako sigmoida (maximální derivace jen 0,25) nebo tanh chyby opakovaným násobením malých derivací od výstupu k počátečním vrstvám exponenciálně klesají k nule, takže <b>váhy v prvních vrstvách se přestávají aktualizovat a učit</b>. Řešením je funkce <b>ReLU</b> (pro kladné hodnoty má stálý gradient 1) a její varianta <b>Leaky ReLU</b>.</p>
+      </div>
+    </details>
+    <details class="q" open id="q67">
+      <summary>
+        <span class="n">67</span>
+        <span class="qt">Vysvětlete proces trénování neuronové sítě.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Trénování neuronové sítě</b> je první ze tří fází jejího fungování. Nejprve se váhy inicializují malými náhodnými čísly (např. z intervalu <code>[-0,01; 0,01]</code> nebo <code>[-1/√n; 1/√n]</code>) a během <b>učení</b> se v iteracích (epochách) ladí gradientním sestupem a backpropagation tak, aby minimalizovaly chybu (s případným včasným zastavením proti přeučení). Následuje <b>testování</b> na nezávislých datech a poté samotné <b>používání</b> sítě s pevnými (či průběžně adaptovanými) vahami.</p>
+      </div>
+    </details>
+    <details class="q" open id="q68">
+      <summary>
+        <span class="n">68</span>
+        <span class="qt">Vysvětlete pojem architektura neuronové sítě.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Architektura (topologie) neuronové sítě</b> je způsob uspořádání a propojení neuronů do vrstev (vstupní dle počtu příznaků, skryté volené experimentálně a výstupní dle úlohy – např. zápis <code>2-3-2</code>), na rozdíl od <i>konfigurace</i>, což jsou konkrétní hodnoty vah. Podle hloubky dělíme sítě na <b>mělké</b> (1–2 skryté vrstvy) a <b>hluboké</b> (více vrstev), podle směru spojů na <b>acyklické (dopředné)</b> a <b>cyklické (rekurentní)</b>.</p>
+      </div>
+    </details>
+    <details class="q" open id="q69">
+      <summary>
+        <span class="n">69</span>
+        <span class="qt">Vysvětlete pojmy MP neuron, perceptron, MLP klasifikátor.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Tři historické i základní vývojové stupně <b>neuronových sítí</b>:</p>
+        <ul class="pts">
+          <li><b>M-P neuron (McCulloch &amp; Pitts, 1943)</b> je první matematický prahový model neuronu s binárním výstupem 0/1 (umí logické funkce AND, OR), ale bez učícího algoritmu.</li>
+          <li><b>Perceptron (Rosenblatt, 1957)</b> je základní dopředná síť s jedním neuronem a učením vah pro binární klasifikaci; zvládne jen lineárně separabilní úlohy (selhává u XOR).</li>
+          <li><b>MLP klasifikátor (vícevrstvý perceptron)</b> je dopředná síť s učitelem, jednou či více skrytými vrstvami a učením přes backpropagation; dokáže aproximovat libovolnou spojitou funkci (řeší XOR, regresi i vícetřídní klasifikaci), ale trénuje se déle a může uvíznout v lokálním minimu.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q70">
+      <summary>
+        <span class="n">70</span>
+        <span class="qt">Vysvětlete princip algoritmu backpropagation.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Backpropagation (zpětné šíření chyby)</b> je algoritmus trénování vícevrstvých neuronových sítí, který postupně rozpočítává chybu od výstupu zpět ke vstupu:</p>
+        <ul class="pts">
+          <li><b>Inicializace:</b> váhy se inicializují malými náhodnými čísly.</li>
+          <li><b>Dopředný průchod:</b> pro trénovací příklad se spočítají výstupy všech neuronů v síti.</li>
+          <li><b>Zpětný průchod:</b> určí se chyba výstupních neuronů a pomocí derivací a vah spojů se přenese zpět k neuronům ve skrytých vrstvách.</li>
+          <li><b>Úprava vah:</b> každá váha se upraví úměrně chybě cílového neuronu, hodnotě vstupu a rychlosti učení; postup se opakuje do splnění zastavovacího kritéria.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q71">
+      <summary>
+        <span class="n">71</span>
+        <span class="qt">Uveďte, jaké metriky se používají k vyhodnocení neuronových sítí.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Metriky se volí podle toho, jakou úlohu neuronová síť řeší: pro <b>klasifikaci</b> se používá <b>matice záměn</b>, celková správnost (<b>Accuracy</b>), chyba (<b>Error</b>), přesnost (<b>Precision</b>), úplnost (<b>Recall</b>) a <b>F1-skóre</b>; pro <b>regresi</b> pak <b>MSE, RMSE, MAE a R²</b>. Během samotného trénování se napříč epochami sleduje hodnota <b>ztrátové funkce (loss)</b> na trénovací a validační sadě kvůli včasnému zastavení.</p>
+      </div>
+    </details>
+    <details class="q" open id="q72">
+      <summary>
+        <span class="n">72</span>
+        <span class="qt">Uveďte alespoň dvě aplikační oblasti nebo úlohy, v nichž lze uplatnit neuronové sítě.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Neuronové sítě</b> se uplatňují zejména tam, kde pracujeme s komplexními, obrazovými či sekvenčními daty:</p>
+        <ul class="pts">
+          <li><b>Počítačové vidění a průmysl:</b> rozpoznávání ručně psaných číslic (Digits) nebo automatická kontrola kvality zalisování nýtů v automotive (konvoluční sítě ResNet).</li>
+          <li><b>Zpracování řeči a jazyka:</b> rozpoznávání řeči, strojový překlad a kontextové jazykové modely.</li>
+          <li><b>Autonomní řízení a kosmický výzkum:</b> řízení dronů a vozidel v reálném čase či systémy vyžadující vysokou toleranci k chybám.</li>
+          <li><b>Predikce časových řad</b> a složitá vícetřídní klasifikace.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="sec" id="doporucovani">
+    <h2><span>Doporučující systémy</span><span class="rng">73–80</span></h2>
+    <details class="q" open id="q73">
+      <summary>
+        <span class="n">73</span>
+        <span class="qt">Vysvětlete účel a význam doporučujících algoritmů.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Doporučující systémy</b> jsou techniky filtrování informací, které nabízejí personalizovaný obsah na základě preferencí jednotlivce i dat o komunitě uživatelů. Pomáhají tím překonávat <b>informační zahlcení a rozhodovací paralýzu</b> (paradox volby). Provozovatelům přinášejí vyšší spokojenost a prodeje (např. 35 % prodejů na Amazonu, 2/3 zhlédnutí na Netflixu) včetně prodeje okrajových položek (<b>long-tail princip</b>), uživatelům usnadňují nalezení nejlepších položek či pořadí výběru.</p>
+      </div>
+    </details>
+    <details class="q" open id="q74">
+      <summary>
+        <span class="n">74</span>
+        <span class="qt">Vysvětlete důležitost soutěží pro výzkum a vývoj v oblasti strojového učení, jmenujte alespoň dvě známé soutěže.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Soutěže v ML</b> výrazně posouvají výzkum, protože poskytují <b>společné reálné datasety</b>, <b>standardizované benchmarky</b> a <b>objektivní srovnání metod</b> na skrytých testovacích datech. Mezi nejznámější patří:</p>
+        <ul class="pts">
+          <li><b>Netflix Prize (2006–2009):</b> soutěž o zlepšení přesnosti (RMSE) filmového doporučovače CineMatch o alespoň 10 %, která nastartovala boom kolaborativního filtrování.</li>
+          <li><b>Makridakisovy soutěže (M1–M6, od r. 1982):</b> benchmarky predikce časových řad, které prokázaly sílu kombinování modelů (ensembling) a nástup gradientního boostingu (LightGBM v M5).</li>
+          <li><b>NeurIPS Machine Unlearning Challenge (2023):</b> standardizace a porovnávání metod strojového odnaučování oproti referenčnímu <i>gold standard</i> modelu.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q75">
+      <summary>
+        <span class="n">75</span>
+        <span class="qt">Kategorizujte doporučující systémy podle principu fungování.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Podle způsobu tvorby doporučení rozlišujeme pět typů systémů:</p>
+        <ul class="pts">
+          <li><b>Kolaborativní filtrování:</b> doporučuje podle toho, co se líbí podobným uživatelům v komunitě.</li>
+          <li><b>Techniky zaměřené na obsah (content-based):</b> hledají položky s podobnými vlastnostmi jako ty, které uživatel už dříve ocenil.</li>
+          <li><b>Personalizovaná doporučení:</b> vycházejí z kontextu a osobních preferencí uživatele.</li>
+          <li><b>Systémy založené na znalostech (knowledge-based):</b> využívají doménová pravidla propojující požadavky uživatele a parametry položek.</li>
+          <li><b>Hybridní systémy:</b> kombinují více výše uvedených přístupů.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q76">
+      <summary>
+        <span class="n">76</span>
+        <span class="qt">Vysvětlete princip kolaborativního filtrování.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Kolaborativní filtrování</b> je doporučovací metoda využívající „moudrost davu“ nad řídkou maticí hodnocení (uživatelé × položky) za předpokladu, že podobné zájmy v minulosti vedou k podobným zájmům v budoucnu. Postup doplní chybějící hodnoty, spočítá podobnosti (nejlépe <b>kosinovou podobností</b> nebo <b>Pearsonovou korelací</b>, které si oproti eukleidovské vzdálenosti poradí i s posunutou škálou přísných hodnotitelů), odhadne neznámá hodnocení jako prostý či vážený průměr hodnocení nejbližších sousedů a doporučí prvních <code>k</code> nejlépe hodnocených položek. Nevýhodou je, že nefunguje pro dosud nehodnocené položky.</p>
+      </div>
+    </details>
+    <details class="q" open id="q77">
+      <summary>
+        <span class="n">77</span>
+        <span class="qt">Uveďte, jaké metriky se používají k vyhodnocení doporučujících modelů.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Přesnost předpovědi hodnocení se na testovací sadě hodnotí porovnáním predikovaných a skutečných hodnocení především pomocí <b>RMSE</b> (odmocnina ze střední čtvercové chyby – hlavní metrika Netflix Prize, více trestá velké omyly) a <b>MAE</b> (střední absolutní chyba v jednotkách hodnocení). V praxi se sledují i implicitní ukazatele jako <b>míra prokliku (CTR)</b>, nákupy nebo doba sledování.</p>
+      </div>
+    </details>
+    <details class="q" open id="q78">
+      <summary>
+        <span class="n">78</span>
+        <span class="qt">Vysvětlete rozdíl mezi doporučováním na základě podobnosti položek a doporučováním na základě podobnosti uživatelů.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Metoda <b>user-user</b> hledá v matici hodnocení (pomocí kNN) uživatele s podobnými minulými preferencemi, jako má cílový uživatel, a neznámé položky odhaduje váženým průměrem jejich hodnocení. Metoda <b>item-item</b> naopak porovnává vektory hodnocení samotných položek a doporučuje položky podobné těm, které uživatel už sám zná či nakoupil. <b>Item-item</b> lépe zvládá velké objemy dat a v praxi dává rychlejší a přesnější doporučení.</p>
+      </div>
+    </details>
+    <details class="q" open id="q79">
+      <summary>
+        <span class="n">79</span>
+        <span class="qt">Popište, jaké problémy a výzvy se pojí s tvorbou doporučujících systémů.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Při návrhu doporučujících systémů je třeba řešit zejména tyto problémy:</p>
+        <ul class="pts">
+          <li><b>Studený start (cold start):</b> u nových uživatelů či položek chybí historie (řeší se obsahovými metodami, výchozími průměry nebo výzvou k úvodnímu hodnocení).</li>
+          <li><b>Synonyma a popisy položek:</b> zabránění záměnám podobně či různě pojmenovaných položek.</li>
+          <li><b>Černé ovce s osobitým vkusem:</b> uživatelé s natolik unikátními preferencemi, že k nim nelze najít podobné sousedy.</li>
+          <li><b>Pestrost nabídky a long-tail:</b> jak doporučovat i nové a málo populární položky, nikoli jen hity.</li>
+          <li><b>Řídkost dat:</b> většina matice hodnocení bývá prázdná (u Netflix Prize 99 %).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q80">
+      <summary>
+        <span class="n">80</span>
+        <span class="qt">Uveďte alespoň dvě aplikační oblasti nebo úlohy, v nichž lze uplatnit doporučující systémy.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Doporučující systémy jsou základem mnoha digitálních služeb:</p>
+        <ul class="pts">
+          <li><b>E-commerce:</b> doporučování produktů a knih (Amazon – 35 % prodejů).</li>
+          <li><b>Streamování videa a hudby:</b> filmy na Netflixu (2/3 zhlédnutí), videa na YouTube a playlisty na Spotify (<i>Discover Weekly</i>).</li>
+          <li><b>Sociální sítě a reklama:</b> TikTok (<i>For You Page</i>), Twitter/X a cílená reklama na Instagramu a Facebooku.</li>
+          <li><b>Pracovní portály:</b> doporučování pracovních nabídek a kandidátů (LinkedIn).</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="sec" id="odnaucovani">
+    <h2><span>Strojové odnaučování a výběr příznaků</span><span class="rng">81–85</span></h2>
+    <details class="q" open id="q81">
+      <summary>
+        <span class="n">81</span>
+        <span class="qt">Jmenujte alespoň tři důvody, které motivují výzkum metod strojového odnaučování.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Strojové odnaučování</b> (selektivní odstranění vlivu části dat z již natrénovaného modelu bez kompletního přetrénování) motivují zejména čtyři důvody:</p>
+        <ul class="pts">
+          <li><b>Právo a regulace:</b> právo být zapomenut (GDPR po odvolání souhlasu) a spory o autorská práva u LLM.</li>
+          <li><b>Bezpečnost a správa dat:</b> odstranění uniklých citlivých údajů (např. rozpoznávání obličejů), nebezpečného či zastaralého obsahu.</li>
+          <li><b>Efektivita a náklady:</b> výrazně rychlejší a levnější aktualizace než kompletní přetrénování obřích modelů.</li>
+          <li><b>Etika a kvalita:</b> potlačení nežádoucího zkreslení (<i>bias</i>) nebo odstranění chybných trénovacích dat.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q82">
+      <summary>
+        <span class="n">82</span>
+        <span class="qt">Jaké hlavní výzvy či problémy se pojí s problémem strojového odnaučování?</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Strojové odnaučování naráží na několik zásadních technických překážek:</p>
+        <ul class="pts">
+          <li><b>Úplnost a iluzorní zapomínání:</b> u hlubokých sítí je těžké prokázat, že vliv dat opravdu zmizel a zbytková znalost nezůstala skrytá ve vahách.</li>
+          <li><b>Zachování výkonu modelu:</b> zapomínání může poškodit přesnost na zbývajících datech (<i>retain set</i>), zvlášť u populárních a silně propojených entit (<i>bariéra popularity</i>).</li>
+          <li><b>Výpočetní náročnost:</b> obtížná škálovatelnost pro obří modely a masivní datasety.</li>
+          <li><b>Ověřitelnost, audit a odolnost proti útokům:</b> chybí standardy auditu a mírně pozměněné vstupy či krátký fine-tuning dokážou zapomenutou znalost v LLM znovu oživit.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q83">
+      <summary>
+        <span class="n">83</span>
+        <span class="qt">Popište rozdíl mezi přesným a přibližným odnaučování.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Přesné odnaučování</b> (např. metoda SISA) zaručuje, že výsledný model je nerozeznatelný od modelu natrénovaného od začátku bez zapomínaných dat (<i>gold standard</i>), ale je výpočetně náročné a nepraktické u velkých modelů. <b>Přibližné odnaučování</b> pouze cíleně upraví váhy stávajícího modelu (např. dotrénováním na <i>retain setu</i>, obrácením gradientu či náhodným značkováním) tak, aby vliv dat klesl na přijatelnou míru – neposkytuje absolutní garanci, ale je mnohem levnější a flexibilnější i pro obří LLM.</p>
+      </div>
+    </details>
+    <details class="q" open id="q84">
+      <summary>
+        <span class="n">84</span>
+        <span class="qt">Vysvětlete princip metody SISA.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>SISA (Sharded, Isolated, Sliced, Aggregated)</b> je metoda přesného strojového odnaučování, která upravuje trénování tak, aby při výmazu dat stačilo přetrénovat jen malou část modelu:</p>
+        <ul class="pts">
+          <li><b>Sharded:</b> trénovací data se rozdělí do několika disjunktních fragmentů (bloků) pro paralelní zpracování.</li>
+          <li><b>Isolated:</b> pro každý fragment se trénuje samostatný dílčí model, takže výmaz bodu ovlivní jen jeden fragment.</li>
+          <li><b>Sliced:</b> každý fragment se rozdělí na menší řezy (<i>slices</i>), model se učí postupně s ukládáním průběžných stavů a při výmazu se přetrénuje až od dotčeného řezu dále.</li>
+          <li><b>Aggregated:</b> výsledné predikce vznikají agregací všech dílčích modelů. (Výhodou je rychlé přetrénování, nevýhodou větší nároky na úložiště a mírně nižší přesnost, protože dílčí modely vidí jen část dat.)</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q85">
+      <summary>
+        <span class="n">85</span>
+        <span class="qt">Popište algoritmus Boruta pro výběr příznaků pro klasifikační model.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Boruta</b> je iterační metoda výběru všech skutečně prediktivních příznaků založená na <b>Random Forest</b>:</p>
+        <ul class="pts">
+          <li>Vytvoří se <b>stínové příznaky</b> zkopírováním původních sloupců a náhodným promícháním jejich hodnot (čistý šum).</li>
+          <li>Původní i stínové příznaky se spojí do jedné tabulky a natrénuje se klasifikátor <b>Random Forest</b>, který spočítá důležitost všech proměnných (Z-skóre / MDI).</li>
+          <li>Důležitost původních příznaků se porovná s nejlepším stínovým příznakem: výrazně lepší jsou <b>potvrzené</b>, horší <b>zamítnuté</b> a nerozhodné <b>předběžné</b>.</li>
+          <li>Zamítnuté se vyřadí, pro zbývající se znovu vytvoří náhodné stínové kopie a proces se opakuje do úplného rozřazení nebo dosažení limitu iterací.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="sec" id="nlp">
+    <h2><span>Zpracování přirozeného jazyka a sentiment</span><span class="rng">86–92</span></h2>
+    <details class="q" open id="q86">
+      <summary>
+        <span class="n">86</span>
+        <span class="qt">Uveďte alespoň pět aplikaci či úloh z oblasti zpracování přirozeného jazyka.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Zpracování přirozeného jazyka (NLP) se používá například v těchto aplikacích:</p>
+        <ul class="pts">
+          <li><b>Strojový překlad</b> (DeepL, Google Translate).</li>
+          <li><b>Sumarizace a zjednodušení textu</b> (ChatGPT/Claude, QuillBot).</li>
+          <li><b>Klasifikace dokumentů a detekce spamu</b> (MonkeyLearn, SpamAssassin).</li>
+          <li><b>Analýza sentimentu recenzí a sítí</b> (Brand24).</li>
+          <li><b>Rozpoznávání a syntéza řeči, hlasoví asistenti</b> (OpenAI Whisper, Siri, Alexa) a <b>automatické opravy či zodpovídání dotazů</b> (Grammarly, Perplexity).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q87">
+      <summary>
+        <span class="n">87</span>
+        <span class="qt">Vysvětlete pojmy korpus, korpusový manažer, uveďte druhy korpusů.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Korpus (jazykový korpus)</b> je rozsáhlý elektronický soubor autentických, reprezentativních a často anotovaných textů (psaných i mluvených) určený pro vědecké zkoumání jazyka. <b>Korpusový manažer</b> je softwarový nástroj (např. KonText v ČNK), který v korpusu umožňuje rychle vyhledávat, filtrovat a analyzovat jazykové jevy. Hlavní druhy korpusů jsou:</p>
+        <ul class="pts">
+          <li><b>Synchronní vs. diachronní:</b> zachycují jazyk v jednom období (řada SYN) vs. sledují jeho historický vývoj (DIAKORP).</li>
+          <li><b>Všeobecné vs. specializované:</b> mapují celý národní jazyk (Český národní korpus) vs. konkrétní obor, žánr či skupinu mluvčích (právnické texty, dětská řeč, CzeSL).</li>
+          <li><b>Paralelní korpusy:</b> propojují texty s jejich překlady do jiných jazyků (InterCorp) a slouží např. pro strojový překlad.</li>
+          <li><b>Psané vs. mluvené korpusy:</b> rozlišují psané texty od přepisů spontánních rozhovorů napojených na zvukové nahrávky (ORAL/ORTOFON).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q88">
+      <summary>
+        <span class="n">88</span>
+        <span class="qt">Vysvětlete pojem Wordnet a jeho význam pro výzkum strojového zpracování jazyka.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>WordNet</b> je rozsáhlá <b>lexikálně-sémantická databáze</b> (Princeton University, ~117 000 synsetů), která funguje jako strukturovaná mapa významů slov. Základní jednotkou je <b>synset</b> (řada synonym se stejným významem, např. <i>auto, automobil, vůz</i>) a synsety jsou propojeny logickými vztahy (nadřazenost/podřazenost typu <i>jezevčík–pes–savec</i>, antonyma apod.). Pro výzkum NLP má velký význam při hledání synonym a antonym, přesné lematizaci, měření sémantické podobnosti i rozlišování významů slov.</p>
+      </div>
+    </details>
+    <details class="q" open id="q89">
+      <summary>
+        <span class="n">89</span>
+        <span class="qt">Vysvětlete pojmy tokenizace, lematizace, stemizace, vektorizace.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Čtyři základní kroky převodu textu do podoby pro modely strojového učení:</p>
+        <ul class="pts">
+          <li><b>Tokenizace</b> je rozdělení textu na základní jednotky – tokeny (slova, interpunkci nebo věty).</li>
+          <li><b>Lematizace</b> znamená jazykově přesný převod slova na jeho základní slovníkový tvar – lemma (<i>hráli → hrát, Nejlepší → dobrý, better → good</i>).</li>
+          <li><b>Stemizace (stemming)</b> je rychlé nalezení kořene slova odřezáním předpon a koncovek, přičemž výsledek nemusí být platné slovo (<i>studies → studi, Nejlepší → lepš</i>).</li>
+          <li><b>Vektorizace</b> je převod textu na číselné vektory – např. <b>Bag of Words</b>, n-gramy, <b>TF-IDF</b>, statické embeddingy (Word2Vec, GloVe, FastText) či kontextové modely (BERT).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q90">
+      <summary>
+        <span class="n">90</span>
+        <span class="qt">Popište knihovny NLTK a spaCy.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>NLTK</b> je knihovna v Pythonu pro symbolické a statistické NLP zaměřená na výuku, prototypování a experimenty – nabízí desítky zabudovaných korpusů, WordNet a mnoho stemmerů (často se spojuje se scikit-learn), ale je pomalejší a má velmi omezenou podporu češtiny. <b>spaCy</b> je naproti tomu moderní, velmi rychlá knihovna (s částmi v Cythonu) určená pro produkční nasazení; v jediné ucelené pipeline provádí tokenizaci, lematizaci (bez vestavěného stemmeru), POS tagging, syntaktickou analýzu i rozpoznávání entit (NER), podporuje asi 70 jazyků včetně češtiny a snadno se propojuje s PyTorch či Hugging Face.</p>
+        <div class="tbl"><table><thead><tr><th>Vlastnost</th><th>NLTK</th><th>spaCy</th></tr></thead><tbody><tr><td><b>Zaměření</b></td><td>Výuka, prototypy, experimenty</td><td>Produkce, rychlost (Cython)</td></tr><tr><td><b>Zdroje</b></td><td>Desítky korpusů a WordNet</td><td>Předtrénované modely (~70 jazyků)</td></tr><tr><td><b>Normalizace</b></td><td>Bohatý stemming i lematizace</td><td>Automatická lematizace (bez stemmeru)</td></tr><tr><td><b>Čeština</b></td><td>Velmi omezená</td><td>Dobrá (<code>cs_core_news_*</code>)</td></tr></tbody></table></div>
+      </div>
+    </details>
+    <details class="q" open id="q91">
+      <summary>
+        <span class="n">91</span>
+        <span class="qt">Vysvětlete, co je cílem analýzy sentimentu.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Cílem <b>analýzy sentimentu (dolování názorů)</b> je najít v textu <b>subjektivní informace</b>, zjistit <b>postoj autora k tématu</b> a určit <b>celkovou polaritu dokumentu</b> (pozitivní, neutrální nebo negativní). Využívá se hlavně v marketingu, zákaznické podpoře a při sledování sociálních médií, přičemž největšími výzvami jsou ironie, sarkasmus, subjektivita a porovnávání.</p>
+      </div>
+    </details>
+    <details class="q" open id="q92">
+      <summary>
+        <span class="n">92</span>
+        <span class="qt">Kategorizujte metody analýzy sentimentu.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Metody analýzy sentimentu se podle složitosti a principu dělí do pěti skupin:</p>
+        <ul class="pts">
+          <li><b>Lexikální (slovníkové):</b> slovníky slov s přiřazenou polaritou – rychlé a bez trénovacích dat, ale nezvládají ironii a kontext.</li>
+          <li><b>Klasické strojové učení (SVM, logistická regrese, Random Forest):</b> rychlé a přesné na menších až středních datech, ale omezeně chápou slovosled.</li>
+          <li><b>Hluboké učení:</b> využívá moderní embeddingy a lépe pracuje se slovosledem, potřebuje však více dat a času na trénování.</li>
+          <li><b>Transformery (např. BERT):</b> předtrénované modely s mechanismem pozornosti zvládající nuance a negace, náročné na GPU a paměť.</li>
+          <li><b>Velké jazykové modely (GPT, Claude, Gemini, Llama):</b> fungují přes prompty bez trénování a skvěle chápou kontext i ironii, ale mají vyšší provozní náklady a pomalejší hromadné zpracování.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="sec" id="synteticka-data">
+    <h2><span>Syntetická data</span><span class="rng">93–99</span></h2>
+    <details class="q" open id="q93">
+      <summary>
+        <span class="n">93</span>
+        <span class="qt">Jmenujte problémy, spojené s pořízením dat pro strojové učení.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Pořízení kvalitních reálných dat je jednou z nejnáročnějších částí strojového učení (čištění, organizace a sběr dat zaberou datovým vědcům téměř <b>80 % času</b>) a naráží na tři hlavní problémy:</p>
+        <ul class="pts">
+          <li><b>Nedostatek reálných dat:</b> vysoké časové a finanční náklady na sběr (dlouhé časové řady, data o konkurenci), <b>nevyváženost tříd</b> (vzácné diagnózy, podvodné transakce) a nedostupnost dat o málo prozkoumaných jevech.</li>
+          <li><b>Nemožnost experimentů s krizovými situacemi:</b> nebezpečné či eticky nepřijatelné scénáře nelze v realitě bezpečně nasbírat.</li>
+          <li><b>Problém soukromí a legislativy:</b> požadavky <b>GDPR</b> a <b>AI Act</b> vyžadují přísnou ochranu a anonymizaci osobních údajů (zdravotnictví, bankovnictví, soudnictví).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q94">
+      <summary>
+        <span class="n">94</span>
+        <span class="qt">Vysvětlete rozdíl mezi daty syntetickými, augmentovanými a anonymizovanými.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Tyto tři typy dat se zásadně liší svým vztahem k původním reálným záznamům:</p>
+        <ul class="pts">
+          <li><b>Syntetická data</b> jsou uměle generovaná algoritmem – mají statistické vlastnosti reálných dat, ale <b>neodpovídají konkrétním reálným subjektům</b> (rozlišují se plně syntetická, částečně syntetická a hybridní datové sady).</li>
+          <li><b>Augmentovaná data</b> jsou upravená <b>reálná data</b> (např. ořez, rotace či změna jasu obrázku), která rozšiřují stávající dataset pro zvýšení robustnosti a generalizační schopnosti modelu.</li>
+          <li><b>Anonymizovaná data</b> jsou <b>reálná data</b> zbavená identifikátorů subjektů (stále jde o skutečné záznamy, nikoli nově vygenerované).</li>
+        </ul>
+        <div class="tbl"><table><thead><tr><th>Typ dat</th><th>Vztah k realitě</th><th>Hlavní účel</th></tr></thead><tbody><tr><td><b>Syntetická</b></td><td>Nově vygenerovaná algoritmem</td><td>Nahrazení/doplnění dat bez vazby na reálné osoby</td></tr><tr><td><b>Augmentovaná</b></td><td>Transformovaná reálná data</td><td>Rozšíření datasetu, lepší generalizace a robustnost</td></tr><tr><td><b>Anonymizovaná</b></td><td>Reálná data bez identifikátorů</td><td>Ochrana soukromí původních subjektů</td></tr></tbody></table></div>
+      </div>
+    </details>
+    <details class="q" open id="q95">
+      <summary>
+        <span class="n">95</span>
+        <span class="qt">Kategorizujte metody generování syntetických dat.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Metody generování <b>syntetických dat</b> se podle principu modelování dělí do tří hlavních kategorií:</p>
+        <ul class="pts">
+          <li><b>Statistické metody a systémy založené na pravidlech:</b> generují vzorky ze zvolených pravděpodobnostních rozdělení či explicitních pravidel (např. <code>np.random.normal</code>); výstupy jsou snadno vysvětlitelné a auditovatelné, ale nehodí se pro nestrukturovaná data ani složité vícerozměrné vztahy.</li>
+          <li><b>Generativní AI (GAN, VAE, difúzní modely):</b> dosahuje vysoké věrnosti u nestrukturovaných dat (obraz, text, video) a umí vytvářet data přímo z promptu; nevýhodou jsou vysoké výpočetní nároky a riziko zkreslení zděděných z trénování.</li>
+          <li><b>Modelování založené na agentech (Agent-Based Modeling):</b> simuluje chování a interakce jednotlivých aktérů (zákazníci, řidiči, pacienti) v nástrojích jako <i>NetLogo, AnyLogic, GAMA, Mesa</i> či <i>SUMO</i> a produkuje data (mobilita, epidemiologie, dodavatelské řetězce), která nelze vzorkovat z historie.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q96">
+      <summary>
+        <span class="n">96</span>
+        <span class="qt">Popište kritéria pro posouzení kvality syntetických dat.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Kvalita <b>syntetických dat</b> se hodnotí podle tří základních kritérií:</p>
+        <ul class="pts">
+          <li><b>Statistická věrnost (Fidelity):</b> míra shody distribuce syntetických dat s původními daty – u spojitých proměnných se ověřuje <b>Kolmogorov-Smirnovovým testem</b>, u kategorických <b>Chí-kvadrát testem</b> a u vícerozměrných dat porovnáním korelačních matic či vizualizací pomocí PCA.</li>
+          <li><b>Užitečnost (Utility):</b> schopnost syntetických dat nahradit reálná data při trénování modelu se stejným výsledkem – měří se metodou <b>TSTR</b> (<i>Train on Synthetic, Test on Real</i>, např. s XGBoost) porovnanou s referenčním <b>TRTR</b> (<i>Train on Real, Test on Real</i>).</li>
+          <li><b>Ochrana soukromí (Privacy):</b> kontrola, zda syntetické body neleží příliš blízko reálným (prevence zapamatování/overfittingu generátoru), a testování proti <b>Membership Inference Attacks (MIA)</b>, kdy útočník zjišťuje, zda byl konkrétní reálný záznam použit k trénování.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q97">
+      <summary>
+        <span class="n">97</span>
+        <span class="qt">Popište problémy či nedostatky, kterými mohou trpět syntetická data.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Použití <b>syntetických dat</b> přináší čtyři hlavní nedostatky a rizika:</p>
+        <ul class="pts">
+          <li><b>Nedokonalá reprezentace reality (Tail-dropping):</b> generativní modely mají tendenci vyhlazovat rozdělení a ztrácet okraje distribuce (ignorují vzácné a odlehlé hodnoty).</li>
+          <li><b>Přenos a zesílení zkreslení (biasů):</b> pokud jsou původní reálná data zaujatá, syntetická data tato zkreslení zdědí a mohou je dále prohloubit.</li>
+          <li><b>Problémy s generalizací:</b> model natrénovaný na syntetických datech nemusí spolehlivě fungovat na reálných datech.</li>
+          <li><b>Chybějící automatická garance soukromí:</b> modely mohou trénovací data memorovat (riziko úniku informací), přičemž uchovat vzácné jevy a odlehlé hodnoty bez porušení soukromí konkrétních subjektů je obtížné.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q98">
+      <summary>
+        <span class="n">98</span>
+        <span class="qt">Vysvětlete pojem kolaps modelu ve vztahu k syntetickým datům.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Kolaps modelu (model collapse)</b> je postupná degradace generativních modelů, ke které dochází při jejich <b>rekurzivním trénování</b> na datech vygenerovaných předchozí generací modelů. S každou další generací se snižuje diverzita dat (zmenšuje se rozptyl a mizí řídké jevy), až model produkuje jen fádní, průměrný obsah. Předchází se mu těmito opatřeními:</p>
+        <ul class="pts">
+          <li><b>Hlídání poměru dat:</b> kontrolovat podíl reálných a syntetických dat v trénování a průběžně doplňovat reálná data.</li>
+          <li><b>Podpora vzácných jevů:</b> oversamplovat vzácné vzorky a kombinovat více různých generátorů.</li>
+          <li><b>Průběžná kontrola:</b> vyhodnocovat data statistickými testy a zapojit lidský dohled (<b>Human-in-the-loop</b>) namísto čistě automatického hodnocení.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="q" open id="q99">
+      <summary>
+        <span class="n">99</span>
+        <span class="qt">Popište jednu aplikační oblast, v níž se používají syntetický data.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead">Výraznou aplikační oblastí jsou <b>autonomní systémy a počítačové vidění</b> (např. autonomní taxíky <b>Waymo</b> – flotila 4 000 vozidel ve 14 městech USA), kde simulátory generují syntetické scénáře nehod, špatného počasí, nočního vidění a hraničních dopravních situací (vběhnutí chodce, smyk vozidla, kůň na vozovce), kterých je v reálných datech nedostatek a nelze s nimi bezpečně experimentovat. Další oblasti z přednášky:</p>
+        <ul class="pts">
+          <li><b>Zdravotnictví a biomedicína:</b> syntetické zdravotní záznamy nebo medicínské snímky umožňující sdílení dat mezi výzkumnými pracovišti bez sdílení identity pacientů.</li>
+          <li><b>Finance a detekce podvodů:</b> modelování mimořádných podvodných transakcí a testování úvěrových modelů v extrémních makroekonomických podmínkách.</li>
+          <li><b>Syntetická populace a NLP:</b> tvorba geograficky přesné populace se sociálními sítěmi z agregovaných statistik (doprava, epidemiologie) či prototypový jazyk (<i>Gibberish</i>) pro trénování jazykových modelů s malým objemem textů.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="sec" id="zolik">
+    <h2><span>Žolík</span><span class="rng">100</span></h2>
+    <details class="q" open id="q100">
+      <summary>
+        <span class="n">100</span>
+        <span class="qt">ŽOLÍK :-) Zadejte si vlastní otázku z témat strojového učení a správně na ni odpovězte.</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="a">
+        <p class="lead"><b>Žolík</b> umožňuje zadat si vlastní otázku z témat SU a správně na ni odpovědět. Skvělá, jednoduchá a plně uznatelná volba je: <i>„Vysvětlete rozdíl mezi trénovací a testovací sadou dat a proč je nutné data rozdělovat.“</i></p>
+        <ul class="pts">
+          <li><b>Trénovací sada (train set, obvykle 70–80 % dat):</b> slouží k samotnému učení modelu – algoritmus na ní hledá vzory a nastavuje své parametry (váhy).</li>
+          <li><b>Testovací sada (test set, obvykle 20–30 % dat):</b> data, která model při učení nikdy neviděl; slouží k objektivnímu vyhodnocení jeho přesnosti v praxi.</li>
+          <li><b>Proč data rozdělovat:</b> kdybychom model hodnotili na datech, ze kterých se učil, mohl by si je jen zapamatovat (<b>overfitting</b>) a vykazovat klamně vysokou úspěšnost. Rozdělení ověří skutečnou <b>generalizační schopnost</b> modelu (případně se vyčleňuje ještě <b>validační sada</b> pro ladění hyperparametrů).</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+    <p class="empty" id="nic" hidden>Tomuhle hledání neodpovídá žádná otázka.</p>
+  </main>
+
+  <footer>Zpracováno na základě přednášek Strojového učení (SU). Ťuknutím na otázku odpověď skryješ nebo zobrazíš.</footer>
+</div>
+
+<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.q'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.sec'));
+  var input = document.getElementById('hledat');
+  var btn = document.getElementById('prepnout');
+  var stav = document.getElementById('stav');
+  var nic = document.getElementById('nic');
+  var hiddenMode = false;
+  var rezim = document.getElementById('rezim');
+
+  function popisRezimu() {
+    rezim.textContent = document.documentElement.classList.contains('svetly') ? 'Tmavý režim' : 'Světlý režim';
+  }
+  popisRezimu();
+  rezim.addEventListener('click', function () {
+    var svetly = document.documentElement.classList.toggle('svetly');
+    try { localStorage.setItem('su-rezim', svetly ? 'svetly' : 'tmavy'); } catch (e) {}
+    popisRezimu();
+  });
+
+  function norm(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  var index = items.map(function (el) { return norm(el.textContent); });
+
+  function setAll(open) { items.forEach(function (el) { el.open = open; }); }
+
+  btn.addEventListener('click', function () {
+    hiddenMode = !hiddenMode;
+    setAll(!hiddenMode);
+    btn.textContent = hiddenMode ? 'Zobrazit odpovědi' : 'Skrýt odpovědi';
+    btn.setAttribute('aria-pressed', String(hiddenMode));
+  });
+
+  input.addEventListener('input', function () {
+    var q = norm(input.value.trim());
+    var shown = 0;
+    items.forEach(function (el, i) {
+      var hit = !q || index[i].indexOf(q) !== -1;
+      el.hidden = !hit;
+      if (hit) shown++;
+    });
+    secs.forEach(function (s) { s.hidden = !s.querySelector('.q:not([hidden])'); });
+    nic.hidden = shown !== 0;
+    stav.hidden = !q;
+    stav.textContent = 'Nalezeno ' + shown + ' z ' + items.length;
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (a) {
+    a.addEventListener('click', function (e) {
+      var t = document.getElementById(a.getAttribute('href').slice(1));
+      if (!t) return;
+      e.preventDefault();
+      if (t.hidden) { input.value = ''; input.dispatchEvent(new Event('input')); }
+      t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
