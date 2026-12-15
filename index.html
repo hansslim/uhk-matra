@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>UHK – Studijní materiály</title>
+  <style>
+    :root {
+      --bg: #f2f4f8;
+      --surface: #ffffff;
+      --fg: #26314a;
+      --strong: #0d1526;
+      --muted: #596579;
+      --line: #d9dfe9;
+      --accent: #2b55c9;
+      --accent-soft: #e3eafa;
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1218;
+        --surface: #171c26;
+        --fg: #cdd4e0;
+        --strong: #f4f6fa;
+        --muted: #8f9bb0;
+        --line: #283041;
+        --accent: #8fb0ff;
+        --accent-soft: #1e2942;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      padding: 32px 16px 48px;
+    }
+
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+      color: var(--strong);
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--strong);
+    }
+
+    .card-file {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Studijní materiály</h1>
+      <p>Rozcestník zkouškových přehledů a otázek</p>
+    </header>
+
+    <nav aria-label="Seznam materiálů">
+      <a class="card" href="mois_app.html">
+        <div class="card-top">
+          <span class="card-title">MOIS — Zkouškový souhrn přednášek</span>
+          <span class="card-file">mois_app.html</span>
+        </div>
+        <p class="card-desc">Souhrn přednášek k předmětu MOIS.</p>
+      </a>
+
+      <a class="card" href="su_app.html">
+        <div class="card-top">
+          <span class="card-title">Strojové učení – Zkouškové otázky</span>
+          <span class="card-file">su_app.html</span>
+        </div>
+        <p class="card-desc">Kompletní verze zkouškových otázek ze strojového učení.</p>
+      </a>
+
+      <a class="card" href="su_app_simplified.html">
+        <div class="card-top">
+          <span class="card-title">Strojové učení – Zkouškové otázky (stručná verze)</span>
+          <span class="card-file">su_app_simplified.html</span>
+        </div>
+        <p class="card-desc">Zkrácený přehled zkouškových otázek ze strojového učení.</p>
+      </a>
+
+      <a class="card" href="su_app_marek.html">
+        <div class="card-top">
+          <span class="card-title">Strojové učení – 100 zkouškových otázek</span>
+          <span class="card-file">su_app_marek.html</span>
+        </div>
+        <p class="card-desc">Přehled 100 otázek s krátkými jednovětnými odpověďmi (Marek).</p>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>
